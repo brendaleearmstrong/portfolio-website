@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.01em;
+    color: #000000;
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-display {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: -0.02em;
+  }
+
+  .font-sans {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .article-content h2 {
+    @apply text-3xl font-bold mt-12 mb-6 text-black;
+  }
+
+  .article-content h3 {
+    @apply text-2xl font-bold mt-8 mb-4 text-black;
+  }
+
+  .article-content p {
+    @apply mb-6 leading-relaxed;
+  }
+
+  .article-content ul {
+    @apply list-disc list-inside mb-6 space-y-2 ml-4;
+  }
+
+  .article-content li {
+    @apply leading-relaxed;
+  }
+
+  .article-content strong {
+    @apply font-bold text-black;
+  }
+
+  .article-content em {
+    @apply italic;
+  }
+}
