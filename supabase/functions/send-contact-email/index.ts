@@ -24,7 +24,6 @@ Deno.serve(async (req: Request) => {
 
   try {
     const formData: ContactFormData = await req.json();
-
     const { name, email, subject, message } = formData;
 
     if (!name || !email || !subject || !message) {
@@ -58,6 +57,50 @@ Deno.serve(async (req: Request) => {
     if (error) {
       console.error("Database error:", error);
       throw new Error("Failed to save contact form submission");
+    }
+
+    const resendApiKey = Deno.env.get("RESEND_API_KEY");
+    
+    if (resendApiKey) {
+      try {
+        const emailBody = `
+New Contact Form Submission
+
+From: ${name}
+Email: ${email}
+Subject: ${subject}
+Date: ${new Date().toLocaleString()}
+
+Message:
+${message}
+
+---
+This is an automated notification from your portfolio contact form.
+        `;
+
+        const emailResponse = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${resendApiKey}`,
+          },
+          body: JSON.stringify({
+            from: "Portfolio Contact Form <onboarding@resend.dev>",
+            to: ["brendabendiksen@gmail.com"],
+            subject: `New Contact: ${subject}`,
+            text: emailBody,
+          }),
+        });
+
+        if (!emailResponse.ok) {
+          const errorData = await emailResponse.text();
+          console.error("Resend API error:", errorData);
+        } else {
+          console.log("Email sent successfully");
+        }
+      } catch (emailError) {
+        console.error("Error sending email:", emailError);
+      }
     }
 
     return new Response(
