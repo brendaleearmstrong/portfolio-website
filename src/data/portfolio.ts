@@ -336,7 +336,7 @@ export const projects: Project[] = [
     category: 'passion',
     links: [
       {
-        label: "View Live App",
+        label: "View App (In DEV Mode)",
         url: "https://nordic-form.netlify.app/"
       }
     ]
@@ -352,7 +352,7 @@ export const projects: Project[] = [
     category: 'passion',
     links: [
       {
-        label: "View Live App (In Progress)",
+        label: "View Live App (In DEV Mode)",
         url: "https://deckwise.bolt.host/"
       }
     ]
