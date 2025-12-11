@@ -288,7 +288,7 @@ export const projects: Project[] = [
     tags: ["Java Spring Boot", "React", "AWS", "RESTful APIs", "Data Visualization", "AI Integration", "Analytics Dashboards"],
     year: "2024",
     category: 'student',
-    videoUrl: "https://www.youtube.com/embed/4G3xAzIlDUU?si=_lEJJDesUw2_H_QV",
+    videoUrl: "https://www.youtube-nocookie.com/embed/4G3xAzIlDUU",
     links: [
       {
         label: "Watch Project Demo",
@@ -313,7 +313,7 @@ export const projects: Project[] = [
     tags: ["Full-Stack", "React", "Database Design", "UX/UI", "RESTful API"],
     year: "2024",
     category: 'student',
-    videoUrl: "https://www.youtube.com/embed/OXvQR9wknqc?si=NbGe0bLrIQcWNWEA",
+    videoUrl: "https://www.youtube-nocookie.com/embed/OXvQR9wknqc",
     links: [
       {
         label: "Watch Project Demo",

@@ -24,9 +24,12 @@ export default function ProjectDetail() {
   };
 
   const getYouTubeEmbedUrl = (url: string) => {
+    if (url.includes('/embed/')) {
+      return url;
+    }
     const videoIdMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\s]+)/);
     if (videoIdMatch && videoIdMatch[1]) {
-      return `https://www.youtube.com/embed/${videoIdMatch[1]}`;
+      return `https://www.youtube-nocookie.com/embed/${videoIdMatch[1]}`;
     }
     return url;
   };
@@ -86,7 +89,8 @@ export default function ProjectDetail() {
                       src={getYouTubeEmbedUrl(project.videoUrl)}
                       title={`${project.title} Demo`}
                       frameBorder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerPolicy="strict-origin-when-cross-origin"
                       allowFullScreen
                       className="w-full h-full"
                     />
