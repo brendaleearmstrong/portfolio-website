@@ -23,9 +23,9 @@ export default function Home() {
     <>
       <section className="overflow-hidden bg-ink text-white">
         <div className="wrap flex flex-wrap items-stretch gap-12 pt-10 lg:pt-14">
-          <div className="flex min-w-0 flex-[999_1_520px] flex-col justify-center gap-7 pb-16 lg:pb-20">
+          <div className="flex min-w-0 flex-[999_1_520px] flex-col justify-center gap-7 pb-0 lg:pb-20">
             <p className="kicker text-berry-light">Digital Architect</p>
-            <h1 className="h-display text-[46px] sm:text-[64px] lg:text-[88px]">
+            <h1 className="h-display text-[46px] [text-wrap:balance] sm:text-[64px] lg:text-[88px]">
               I turn ideas into digital products that <em className="font-medium italic text-berry-light">launch</em> and <em className="font-medium italic text-berry-light">sell.</em>
             </h1>
             <p className="max-w-xl text-xl leading-relaxed text-slate-night">
@@ -40,10 +40,9 @@ export default function Home() {
               Open to full-time roles and projects · Remote or Norway
             </p>
           </div>
-          <div className="relative -mt-6 flex flex-[1_1_340px] justify-center self-end xl:mt-0 xl:max-w-[560px] xl:flex-[0_0_540px]">
-            <div aria-hidden="true" className="absolute bottom-[-10%] left-1/2 aspect-square w-[100%] -translate-x-1/2 rounded-full bg-berry" />
-            <div aria-hidden="true" className="absolute bottom-[-10%] left-1/2 aspect-square w-[100%] -translate-x-1/2 rounded-full bg-gradient-to-t from-ink/40 to-transparent" />
-            <img src="/brenda-cutout.webp" alt="Brenda Armstrong" width="691" height="1074" className="relative block w-full max-w-[440px] xl:max-w-none" />
+          <div className="relative flex flex-[1_1_340px] justify-center self-end pb-0 xl:max-w-[520px] xl:flex-[0_0_500px]">
+            <div aria-hidden="true" className="absolute bottom-0 left-1/2 h-[92%] w-[min(88%,440px)] translate-x-[calc(-50%+28px)] rounded-t-full bg-berry xl:w-[440px]" />
+            <img src="/brenda-professional.png" alt="Brenda Armstrong" width="763" height="1155" className="relative block aspect-[3/4] w-[min(88%,440px)] -translate-x-[14px] rounded-t-full object-cover object-[50%_18%] xl:w-[440px]" />
           </div>
         </div>
       </section>
