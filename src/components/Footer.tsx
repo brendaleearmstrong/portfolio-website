@@ -1,82 +1,29 @@
-import { Github, Linkedin } from 'lucide-react';
-import { personalInfo } from '../data/portfolio';
 import { Link } from 'react-router-dom';
+import { Github, Linkedin, Mail } from 'lucide-react';
+import { personalInfo } from '../data/portfolio';
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t border-black/10 py-20 px-8 lg:px-16">
-      <div className="max-w-[1400px] mx-auto">
-        <div className="grid md:grid-cols-3 gap-16 mb-16">
-          <div className="space-y-6">
-            <div className="flex items-center gap-3">
-              <img
-                src="/ba-icon copy.png"
-                alt="BA"
-                className="w-12 h-12 border-2 border-black/10"
-              />
-              <div>
-                <h3 className="font-display text-xl font-bold">
-                  Brenda Armstrong
-                </h3>
-                <p className="text-sm text-black/50">
-                  Digital Experience Architect
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <h4 className="text-sm font-medium text-black/40 mb-6 uppercase tracking-wider">Connect</h4>
-            <div className="space-y-4">
-              <a
-                href={`https://${personalInfo.linkedin}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-black/60 hover:text-black transition-colors group"
-              >
-                <Linkedin size={18} className="group-hover:translate-x-1 transition-transform" />
-                <span>LinkedIn</span>
-              </a>
-              <a
-                href={`https://${personalInfo.github}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-black/60 hover:text-black transition-colors group"
-              >
-                <Github size={18} className="group-hover:translate-x-1 transition-transform" />
-                <span>GitHub</span>
-              </a>
-            </div>
-          </div>
-
-          <div>
-            <h4 className="text-sm font-medium text-black/40 mb-6 uppercase tracking-wider">Navigate</h4>
-            <div className="space-y-4">
-              <Link to="/about" className="block text-black/60 hover:text-black transition-colors">
-                About
-              </Link>
-              <Link to="/portfolio" className="block text-black/60 hover:text-black transition-colors">
-                Portfolio
-              </Link>
-              <Link to="/expertise" className="block text-black/60 hover:text-black transition-colors">
-                Expertise
-              </Link>
-              <Link to="/contact" className="block text-black/60 hover:text-black transition-colors">
-                Contact
-              </Link>
-            </div>
-          </div>
+    <footer className="bg-ink text-slate-night">
+      <div className="wrap grid gap-10 border-t border-slate-rule py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="flex flex-col gap-3">
+          <Link to="/" className="text-xl font-extrabold text-white">Brenda Armstrong<span className="text-berry-light">.</span></Link>
+          <p className="max-w-sm text-[15px]">Digital Architect. Full-stack developer, DevOps specialist and marketer, based in Norway and working with teams anywhere.</p>
         </div>
-
-        <div className="pt-8 border-t border-black/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-black/40">
-            &copy; {new Date().getFullYear()} Brenda Armstrong. All rights reserved.
-          </p>
-          <p className="text-sm text-black/40">
-            Designed & Built with precision
-          </p>
+        <nav aria-label="Footer" className="flex flex-col gap-2 text-[15px]">
+          <Link to="/work" className="text-white hover:underline">My Work</Link>
+          <Link to="/services" className="text-white hover:underline">My Services</Link>
+          <Link to="/guides" className="text-white hover:underline">eBooks &amp; Guides</Link>
+          <Link to="/blog" className="text-white hover:underline">Blog</Link>
+          <Link to="/about" className="text-white hover:underline">About</Link>
+        </nav>
+        <div className="flex flex-col gap-3 text-[15px]">
+          <a href={`mailto:${personalInfo.email}`} className="inline-flex items-center gap-2 text-white hover:underline"><Mail size={18} aria-hidden="true" />{personalInfo.email}</a>
+          <a href={`https://${personalInfo.linkedin}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white hover:underline"><Linkedin size={18} aria-hidden="true" />LinkedIn</a>
+          <a href={`https://${personalInfo.github}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white hover:underline"><Github size={18} aria-hidden="true" />GitHub</a>
         </div>
       </div>
+      <div className="wrap pb-10 text-sm">© {new Date().getFullYear()} Brenda Armstrong · BrendaArmstrong.ca</div>
     </footer>
   );
 }
