@@ -18,7 +18,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-rule bg-ink text-white">
       <div className="wrap flex items-center justify-between gap-6 py-4">
-        <Link to="/" className="text-xl font-extrabold tracking-tight text-white">
+        <Link to="/" className="text-[24px] font-extrabold tracking-tight text-white sm:text-[26px]">
           Brenda Armstrong<span className="text-berry-light">.</span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-8 text-[15px] font-medium lg:flex">

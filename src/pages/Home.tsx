@@ -21,7 +21,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#DCDCDA]">
+      <section className="relative overflow-hidden bg-[#EEEEEC]">
         <img
           src="/brenda-professional.png"
           alt="Brenda Armstrong"
@@ -32,7 +32,10 @@ export default function Home() {
         />
         <div className="wrap relative grid lg:grid-cols-[1.15fr_1fr]">
           <div className="flex min-w-0 flex-col gap-7 py-16 lg:py-28">
-            <p className="kicker text-berry">Digital Architect</p>
+            <div className="flex flex-col gap-2">
+              <p className="text-[30px] font-extrabold leading-none tracking-tight text-ink sm:text-[36px]">Brenda Armstrong<span className="text-berry">.</span></p>
+              <p className="kicker text-berry">Digital Architect</p>
+            </div>
             <h1 className="h-display text-[44px] [text-wrap:balance] sm:text-[60px] lg:text-[68px] xl:text-[80px]">
               I turn ideas into digital products that <em className="font-medium italic text-berry">launch</em> and <em className="font-medium italic text-berry">sell.</em>
             </h1>
