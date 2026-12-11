@@ -365,6 +365,45 @@ export const projects: Project[] = [
     ]
   },
   {
+    id: "sprinklesquad",
+    title: "SprinkleSquad",
+    summary: "A family chore-and-rewards app, co-designed with kids",
+    description: "A family chore-and-rewards app designed and tested with the children who use it, turning everyday jobs into a game the whole household can share.",
+    tags: ["Product design", "User testing", "Family tech"],
+    year: "2024-Present",
+    role: "Product lead and developer",
+    disciplines: ['product', 'web'],
+    status: "In development",
+    category: 'passion',
+    cover: "#E0A93B",
+    links: [{ label: "View repository", url: "https://github.com/brendaleearmstrong/sprinkle-squad" }]
+  },
+  {
+    id: "vinovault",
+    title: "VinoVault",
+    summary: "Wine Collection Management Application",
+    description: "Full-stack wine collection management application featuring inventory tracking, tasting notes, pairing recommendations, and collection analytics. Built with modern web technologies and responsive design principles. Implements user authentication, image upload capabilities, advanced search and filtering, and data visualization for collection insights. Demonstrates proficiency in database design, RESTful API development, and front-end state management.",
+    image: "/screenshot_2025-12-09_at_1.03.19_pm.png",
+    tags: ["Full-Stack", "React", "Database Design", "UX/UI", "RESTful API"],
+    year: "2024",
+    role: "Full-stack developer",
+    disciplines: ['web', 'product'],
+    status: "Final sprint",
+    category: 'student',
+    cover: "#5E1A2E",
+    videoUrl: "https://www.youtube.com/embed/OXvQR9wknqc?rel=0&modestbranding=1",
+    links: [
+      {
+        label: "Watch Project Demo",
+        url: "https://www.youtube.com/watch?v=OXvQR9wknqc"
+      },
+      {
+        label: "View Repository",
+        url: "https://github.com/brendaleearmstrong/S3-fsjs-finalsprint-vinovault"
+      }
+    ]
+  },
+  {
     id: "roost",
     title: "Roost",
     summary: "A chicken incubator tracker for backyard and small-farm hatchers",
