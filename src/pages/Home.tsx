@@ -32,7 +32,7 @@ export default function Home() {
         />
         <div className="wrap relative grid lg:grid-cols-[1.15fr_1fr]">
           <div className="flex min-w-0 flex-col gap-7 py-16 lg:py-28">
-            <p className="text-[22px] font-semibold text-ink sm:text-2xl">Hei! I'm Brenda, <span className="text-berry">a Digital Architect.</span></p>
+            <p className="text-[22px] font-semibold text-ink sm:text-2xl">Hi! I'm Brenda, <span className="text-berry">a Digital Architect.</span></p>
             <h1 className="h-display text-[44px] [text-wrap:balance] sm:text-[60px] lg:text-[68px] xl:text-[80px]">
               I turn ideas into digital products that <em className="font-medium italic text-berry">launch</em> and <em className="font-medium italic text-berry">sell.</em>
             </h1>

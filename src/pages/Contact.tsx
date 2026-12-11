@@ -53,7 +53,7 @@ export default function Contact() {
     <>
       <section className="border-b border-slate-line bg-mist">
         <div className="wrap flex flex-col gap-6 pb-16 pt-16 lg:pb-20 lg:pt-20">
-          <p className="kicker text-berry">Say hei!</p>
+          <p className="kicker text-berry">Say hi!</p>
           <h1 className="h-display max-w-4xl text-[44px] md:text-[72px]">Let's chat. I'd love to hear from you.</h1>
           <p className="max-w-2xl text-xl text-slate-body">Tell me about the role or the project, big or small. I reply within one working day, usually with a few ideas already.</p>
         </div>
