@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import Layout from './components/Layout';
+import { LangProvider } from './i18n';
 import Home from './pages/Home';
 import About from './pages/About';
 import Work from './pages/Work';
@@ -20,6 +21,7 @@ function Redirect({ to }: { to: string }) {
 
 function App() {
   return (
+    <LangProvider>
     <Router>
       <Layout>
         <Routes>
@@ -47,6 +49,7 @@ function App() {
         </Routes>
       </Layout>
     </Router>
+    </LangProvider>
   );
 }
 

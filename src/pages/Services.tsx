@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useLang } from '../i18n';
 import { ArrowRight, Check } from 'lucide-react';
 import { disciplines, projects } from '../data/portfolio';
 import HireCta from '../components/HireCta';
@@ -19,13 +20,14 @@ const ways = [
 ];
 
 export default function Services() {
+  const { tr } = useLang();
   return (
     <>
       <section className="border-b border-slate-line bg-mist">
         <div className="wrap flex flex-col gap-6 pb-16 pt-16 lg:pb-20 lg:pt-20">
-          <p className="kicker text-berry">Work with me</p>
-          <h1 className="h-display max-w-4xl text-[44px] md:text-[72px]">Got an idea? Let's make it real.</h1>
-          <p className="max-w-2xl text-xl text-slate-body">Most projects stall in the hand-offs: strategy to design, design to code, code to launch. I do all of it, so nothing gets lost in between, and you only have one person to call.</p>
+          <p className="kicker text-berry">{tr("Work with me")}</p>
+          <h1 className="h-display max-w-4xl text-[44px] md:text-[72px]">{tr("Got an idea? Let's make it real.")}</h1>
+          <p className="max-w-2xl text-xl text-slate-body">{tr("Most projects stall in the hand-offs: strategy to design, design to code, code to launch. I do all of it, so nothing gets lost in between, and you only have one person to call.")}</p>
         </div>
       </section>
 
@@ -36,15 +38,15 @@ export default function Services() {
             <article key={d.id} id={d.id} className="grid gap-x-12 gap-y-5 border-t border-slate-line py-12 first:border-t-2 first:border-ink lg:grid-cols-[1.1fr_1.3fr_1fr]">
               <div className="flex flex-col gap-2">
                 <span className="text-berry font-extrabold">{String(i + 1).padStart(2, '0')}</span>
-                <h2 className="text-[30px] font-extrabold leading-tight tracking-tight">{d.label}</h2>
-                <p className="text-[15px] text-slate-muted">{d.forWho}</p>
+                <h2 className="text-[30px] font-extrabold leading-tight tracking-tight">{tr(d.label)}</h2>
+                <p className="text-[15px] text-slate-muted">{tr(d.forWho)}</p>
               </div>
               <div className="flex flex-col gap-5">
-                <p className="text-lg text-slate-body">{d.description}</p>
-                {count > 0 && <Link to={`/work?filter=${d.id}`} className="inline-flex items-center gap-2 self-start font-bold">See {count} {count === 1 ? 'project' : 'projects'} <ArrowRight size={18} aria-hidden="true" /></Link>}
+                <p className="text-lg text-slate-body">{tr(d.description)}</p>
+                {count > 0 && <Link to={`/work?filter=${d.id}`} className="inline-flex items-center gap-2 self-start font-bold">{tr('See')} {count} {tr(count === 1 ? 'project' : 'projects')} <ArrowRight size={18} aria-hidden="true" /></Link>}
               </div>
               <ul className="flex flex-col gap-2.5 text-[15px]">
-                {includes[d.id].map((x) => <li key={x} className="flex gap-2.5"><Check size={18} className="mt-0.5 shrink-0 text-berry" aria-hidden="true" />{x}</li>)}
+                {includes[d.id].map((x) => <li key={x} className="flex gap-2.5"><Check size={18} className="mt-0.5 shrink-0 text-berry" aria-hidden="true" />{tr(x)}</li>)}
               </ul>
             </article>
           );
@@ -53,14 +55,14 @@ export default function Services() {
 
       <section className="bg-mist py-24">
         <div className="wrap">
-          <div className="mb-12 flex flex-col gap-3.5"><p className="kicker text-berry">Ways to work with me</p><h2 className="h-section">Full-time, project or retainer</h2></div>
+          <div className="mb-12 flex flex-col gap-3.5"><p className="kicker text-berry">{tr("Ways to work with me")}</p><h2 className="h-section">{tr("Full-time, project or retainer")}</h2></div>
           <div className="grid gap-5 lg:grid-cols-3">
             {ways.map((w) => (
               <div key={w.k} className={`flex flex-col gap-4 rounded-xl p-9 ${w.dark ? 'bg-ink text-white' : 'border-[1.5px] border-ink bg-white'}`}>
-                <p className={`kicker ${w.dark ? 'text-berry-light' : 'text-berry'}`}>{w.k}</p>
-                <h3 className="text-[30px] font-extrabold leading-tight tracking-tight">{w.t}</h3>
-                <p className={w.dark ? 'text-slate-night' : 'text-slate-body'}>{w.d}</p>
-                <Link to={w.to} className={`${w.dark ? 'btn-white' : 'btn-berry'} mt-auto self-start`}>{w.cta}</Link>
+                <p className={`kicker ${w.dark ? 'text-berry-light' : 'text-berry'}`}>{tr(w.k)}</p>
+                <h3 className="text-[30px] font-extrabold leading-tight tracking-tight">{tr(w.t)}</h3>
+                <p className={w.dark ? 'text-slate-night' : 'text-slate-body'}>{tr(w.d)}</p>
+                <Link to={w.to} className={`${w.dark ? 'btn-white' : 'btn-berry'} mt-auto self-start`}>{tr(w.cta)}</Link>
               </div>
             ))}
           </div>
