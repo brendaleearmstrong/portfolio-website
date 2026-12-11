@@ -264,11 +264,24 @@ export const projects: Project[] = [
     cover: "#8C1D40"
   },
   {
+    id: "ask-scout",
+    title: "Ask Scout",
+    summary: "An AI agent that answers candidates' questions, powered by Zapier and Notion",
+    description: "Ask Scout is the AI agent on AISubjectMatterExperts.com. Candidates ask it about roles, platforms, pay and how the work goes, and it answers from a knowledge base and jobs board kept in Notion. A Zapier integration connects the agent to that Notion content, so when I update a page in Notion, Scout's answers update too, with no code changes.",
+    tags: ["AI agent", "Zapier", "Notion", "Knowledge base", "Automation"],
+    year: "2026",
+    role: "Designer and builder: agent, knowledge base and integration",
+    disciplines: ['ai', 'web'],
+    status: "In development",
+    category: 'passion',
+    cover: "#3A2E5C"
+  },
+  {
     id: "ai-subject-matter-experts",
     title: "AISubjectMatterExperts.com",
-    summary: "A trusted hub that matches specialists with vetted remote AI work",
-    description: "A recruitment and lead-generation site run by Livera Labs that connects subject matter experts with legitimate AI training and evaluation platforms. I set the strategy, ethical standards and brand, wrote the content and built it as a code project on Supabase and Netlify, with an AI assistant called Scout to guide experts on the homepage.",
-    tags: ["Supabase", "Netlify", "Conversational AI", "SEO", "Recruitment"],
+    summary: "A recruitment platform matching subject matter experts with vetted remote AI work",
+    description: "A recruitment platform run by Livera Labs that connects subject matter experts with legitimate AI training and evaluation companies. Experts sign up by specialty and get matched to roles; companies get candidates who know what the work involves. I set the strategy, ethical standards and brand, wrote the content and built it as a code project on Supabase and Netlify, with HubSpot as the CRM and Ask Scout, an AI agent, to guide candidates.",
+    tags: ["Recruitment platform", "Supabase", "Netlify", "HubSpot", "AI agent"],
     year: "2026",
     role: "Founder: strategy, brand, content and development",
     disciplines: ['ai', 'web', 'brand'],
@@ -352,7 +365,7 @@ export const projects: Project[] = [
     tags: ["AI", "Vibe Coding", "React", "Claude", "Bolt", "Lovable", "Supabase"],
     year: "2025-Present",
     role: "Product and AI-assisted development",
-    disciplines: ['ai', 'product', 'web'],
+    disciplines: ['product', 'web', 'ai'],
     status: "In development",
     category: 'passion',
     links: [
