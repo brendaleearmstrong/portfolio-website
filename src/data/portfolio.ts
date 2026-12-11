@@ -256,7 +256,7 @@ export const projects: Project[] = [
     id: "foodchemy",
     title: "Foodchemy",
     summary: "Tick what's in your fridge, get a recipe back",
-    description: "A food-laboratory app I own end to end: product strategy, brand, UX and the full-stack build. Cook any of thousands of dishes scaled to your table, turn leftovers into the next meal, invent new recipes by saying how they should taste, pair wine, and keep a notebook of what worked. Every ingredient, dish and wine was written for the project, with no paid APIs or downloaded datasets. It is designed for the App Store and Google Play, with a free tier and paid extras, email and Google sign-in, and an in-app helper built on the app's own engine. A bilingual English/Norwegian spin-off, Foodchemy Kids, brings the same lab to 8 to 14 year olds.",
+    description: "A food-laboratory app I own end to end: product strategy, brand, UX and the full-stack build. Cook any of thousands of dishes scaled to your table, turn leftovers into the next meal, invent new recipes by saying how they should taste, pair wine, and keep a notebook of what worked. Every ingredient, dish and wine was written for the project, with no paid APIs or downloaded datasets. It is designed for the App Store and Google Play, with a free tier and paid extras, email and Google sign-in, and an in-app helper built on the app's own engine. A bilingual English/Norwegian spin-off, Foodchemy Kids, brings the same engine to cooks aged 8 to 14, with 949 dishes in three skill levels, a step-by-step cook mode, adult-help flags on heat, knife and blender steps, and a laboratory for inventing recipes.",
     tags: ["PERN stack", "Supabase", "Netlify", "Freemium", "Product strategy", "Brand", "i18n"],
     year: "2026",
     role: "Founder and product lead: product, brand, design and development",
@@ -266,7 +266,7 @@ export const projects: Project[] = [
     category: 'passion',
     cover: "#8C1D40",
     image: "/foodchemy.jpg",
-    gallery: ["/foodchemy-dishes.jpg", "/foodchemy-leftovers.jpg"],
+    gallery: ["/foodchemy-dishes.jpg", "/foodchemy-leftovers.jpg", "/foodchemy-kids.jpg", "/foodchemy-kids-invent.jpg"],
     stack: ["React", "Node.js", "Express", "PostgreSQL (PERN)", "Supabase", "Netlify"]
   },
   {
@@ -295,6 +295,7 @@ export const projects: Project[] = [
     status: "In development",
     category: 'passion',
     cover: "#0F5B5B",
+    image: "/aisme.jpg",
     stack: ["Supabase (PostgreSQL)", "Netlify", "HubSpot CRM", "Zapier", "Notion", "GitHub"]
   },
   {
