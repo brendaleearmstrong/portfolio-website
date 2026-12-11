@@ -248,6 +248,7 @@ export interface Project {
   category: 'professional' | 'student' | 'passion';
   cover?: string;
   stack: string[];
+  gallery?: string[];
 }
 
 export const projects: Project[] = [
@@ -255,14 +256,17 @@ export const projects: Project[] = [
     id: "foodchemy",
     title: "Foodchemy",
     summary: "Tick what's in your fridge, get a recipe back",
-    description: "A food-laboratory app I own end to end: product strategy, brand, UX and the full-stack build. Users tick the ingredients they have and Foodchemy turns them into recipes, with leftovers, reverse formulation and wine pairing built in. It is designed for the App Store and Google Play, with a free tier and paid extras, email and Google sign-in, and an in-app helper built on the app's own engine. A bilingual English/Norwegian spin-off, Foodchemy Kids, brings the same lab to 8 to 14 year olds.",
+    description: "A food-laboratory app I own end to end: product strategy, brand, UX and the full-stack build. Cook any of thousands of dishes scaled to your table, turn leftovers into the next meal, invent new recipes by saying how they should taste, pair wine, and keep a notebook of what worked. Every ingredient, dish and wine was written for the project, with no paid APIs or downloaded datasets. It is designed for the App Store and Google Play, with a free tier and paid extras, email and Google sign-in, and an in-app helper built on the app's own engine. A bilingual English/Norwegian spin-off, Foodchemy Kids, brings the same lab to 8 to 14 year olds.",
     tags: ["PERN stack", "Supabase", "Netlify", "Freemium", "Product strategy", "Brand", "i18n"],
     year: "2026",
     role: "Founder and product lead: product, brand, design and development",
     disciplines: ['product', 'web', 'brand'],
     status: "In development",
+    results: ["2,975 dishes from 98 cuisines", "1,781 ingredients on 87 shelves", "2,095 known flavour pairings", "10 measuring systems, incl. Norway and Canada"],
     category: 'passion',
     cover: "#8C1D40",
+    image: "/foodchemy.jpg",
+    gallery: ["/foodchemy-dishes.jpg", "/foodchemy-leftovers.jpg"],
     stack: ["React", "Node.js", "Express", "PostgreSQL (PERN)", "Supabase", "Netlify"]
   },
   {
@@ -428,6 +432,8 @@ export const projects: Project[] = [
     status: "In development",
     category: 'passion',
     cover: "#E0A93B",
+    image: "/sprinklesquad.jpg",
+    gallery: ["/sprinklesquad-login.jpg"],
     links: [{ label: "View repository", url: "https://github.com/brendaleearmstrong/sprinkle-squad" }],
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui", "Supabase", "Framer Motion"]
   },

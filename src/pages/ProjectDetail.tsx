@@ -47,6 +47,14 @@ export default function ProjectDetail() {
               {project.stack.map((t) => <li key={t} className="rounded-md bg-ink px-3.5 py-2 text-[15px] font-semibold text-white">{t}</li>)}
             </ul>
           </div>
+          {project.gallery && project.gallery.length > 0 && (
+            <div>
+              <h2 className="kicker mb-4 text-berry">More screens</h2>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {project.gallery.map((g) => <img key={g} src={g} alt={`${project.title} screen`} loading="lazy" className="w-full rounded-lg border border-slate-line" />)}
+              </div>
+            </div>
+          )}
           {project.results && (
             <div>
               <h2 className="kicker mb-4 text-berry">Results</h2>
