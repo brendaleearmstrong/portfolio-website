@@ -32,7 +32,7 @@ export default function ProjectDetail() {
           {project.videoUrl ? (
             <iframe src={project.videoUrl} title={`${project.title} demo video`} className="h-full w-full" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
           ) : (
-            <ProjectCover project={project} />
+            <ProjectCover project={project} large />
           )}
         </div>
       </section>
@@ -43,6 +43,28 @@ export default function ProjectDetail() {
             <h2 className="kicker mb-4 text-berry">{tr("Project overview")}</h2>
             <p className="text-xl leading-relaxed text-slate-body">{tr(project.description)}</p>
           </div>
+          {project.flow && (
+            <div>
+              <h2 className="kicker mb-4 text-berry">{tr('How the agent works')}</h2>
+              <ol className="grid gap-3 sm:grid-cols-2">
+                {project.flow.map((f, i) => (
+                  <li key={f.title} className="flex flex-col gap-1.5 rounded-lg border border-slate-line p-5">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-sm font-bold text-white">{i + 1}</span>
+                    <span className="text-lg font-bold">{tr(f.title)}</span>
+                    <span className="text-[15px] text-slate-body">{tr(f.text)}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+          {project.capabilities && (
+            <div>
+              <h2 className="kicker mb-4 text-berry">{tr('What Scout can do')}</h2>
+              <ul className="flex flex-col gap-2.5">
+                {project.capabilities.map((c) => <li key={c} className="flex gap-3 text-lg text-slate-body"><span aria-hidden="true" className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-berry" />{tr(c)}</li>)}
+              </ul>
+            </div>
+          )}
           <div>
             <h2 className="kicker mb-4 text-berry">{tr("Tech stack")}</h2>
             <ul className="flex flex-wrap gap-2">

@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../i18n';
 import { Project, disciplines } from '../data/portfolio';
+import AgentCover from './AgentCover';
 
-export function ProjectCover({ project, className = '' }: { project: Project; className?: string }) {
+export function ProjectCover({ project, className = '', large = false }: { project: Project; className?: string; large?: boolean }) {
   const { tr } = useLang();
+  if (project.kind === 'agent') return <AgentCover large={large} />;
   if (project.image) {
     return <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" className={`h-full w-full object-cover object-top ${className}`} />;
   }

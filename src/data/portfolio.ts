@@ -249,6 +249,9 @@ export interface Project {
   cover?: string;
   stack: string[];
   gallery?: string[];
+  kind?: 'agent';
+  flow?: { title: string; text: string }[];
+  capabilities?: string[];
 }
 
 export const projects: Project[] = [
@@ -273,6 +276,14 @@ export const projects: Project[] = [
     id: "ask-scout",
     title: "Ask Scout",
     summary: "An AI agent that answers candidates' questions, powered by Zapier and Notion",
+    kind: 'agent',
+    flow: [
+      { title: "A candidate asks", text: "On AISubjectMatterExperts.com, an expert types a question in plain language, any time of day." },
+      { title: "The agent reads it", text: "A Zapier AI agent works out what they need: a role, a platform, pay, or how the work goes." },
+      { title: "It checks Notion", text: "It searches the knowledge base and live jobs board I keep in Notion, so answers come from real, current content." },
+      { title: "It replies and points the way", text: "Scout answers in a friendly voice and links to the right role or guide. When I update Notion, Scout's answers update too." }
+    ],
+    capabilities: ["Answers questions about roles, platforms, pay and onboarding", "Matches experts to open roles by specialty", "Links to the right page, guide or application", "Updates itself from Notion, with no code changes", "Hands over to a human when a question needs one"],
     description: "Ask Scout is the AI agent on AISubjectMatterExperts.com. Candidates ask it about roles, platforms, pay and how the work goes, and it answers from a knowledge base and jobs board kept in Notion. A Zapier integration connects the agent to that Notion content, so when I update a page in Notion, Scout's answers update too, with no code changes.",
     tags: ["AI agent", "Zapier", "Notion", "Knowledge base", "Automation"],
     year: "2026",
