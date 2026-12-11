@@ -153,9 +153,9 @@ export const experience: Experience[] = [
     ]
   },
   {
-    id: "tacora-resources",
+    id: "brand-communications",
     title: "Principal Advisor - Brand & Communications",
-    company: "Tacora Resources Inc.",
+    company: "Iron ore mining company",
     period: "2021 - 2022",
     budget: "$3.8M Annual Budget",
     type: "full-time",
@@ -178,9 +178,9 @@ export const experience: Experience[] = [
     ]
   },
   {
-    id: "kmk-capital",
+    id: "business-development",
     title: "Business Development Manager",
-    company: "KMK Capital Inc.",
+    company: "Senior living group",
     period: "2014 - 2019",
     budget: "$150K Annual Budget",
     type: "full-time",
@@ -196,9 +196,9 @@ export const experience: Experience[] = [
     ]
   },
   {
-    id: "niagara-parks",
+    id: "ecommerce-manager",
     title: "eCommerce Manager",
-    company: "Niagara Parks Commission",
+    company: "Tourism and attractions operator",
     period: "2007 - 2014",
     type: "full-time",
     responsibilities: [
@@ -254,8 +254,8 @@ export const projects: Project[] = [
     id: "foodchemy",
     title: "Foodchemy",
     summary: "Tick what's in your fridge, get a recipe back",
-    description: "A food-laboratory app I own end to end: product strategy, brand, UX and the full-stack build. Users tick the ingredients they have and Foodchemy turns them into recipes, with leftovers, reverse formulation and wine pairing built in. It is designed for the App Store and Google Play, with a free tier and paid extras, email and Google sign-in, and an in-app helper built on the app's own engine. Foodchemy Kids, a bilingual English/Norwegian spin-off for ages 8 to 14, grew out of it.",
-    tags: ["PERN stack", "Supabase", "Netlify", "Freemium", "Product strategy", "Brand"],
+    description: "A food-laboratory app I own end to end: product strategy, brand, UX and the full-stack build. Users tick the ingredients they have and Foodchemy turns them into recipes, with leftovers, reverse formulation and wine pairing built in. It is designed for the App Store and Google Play, with a free tier and paid extras, email and Google sign-in, and an in-app helper built on the app's own engine. A bilingual English/Norwegian spin-off, Foodchemy Kids, brings the same lab to 8 to 14 year olds.",
+    tags: ["PERN stack", "Supabase", "Netlify", "Freemium", "Product strategy", "Brand", "i18n"],
     year: "2026",
     role: "Founder and product lead: product, brand, design and development",
     disciplines: ['product', 'web', 'brand'],
@@ -264,56 +264,76 @@ export const projects: Project[] = [
     cover: "#8C1D40"
   },
   {
-    id: "tacora-resources",
-    title: "Tacora Resources Inc.",
-    summary: "Corporate Brand Enhancement — Principal Communications Advisor",
-    description: "As Principal Communications Advisor, led comprehensive Corporate Brand Enhancement Project for Tacora Resources Inc. ($3.8M annual budget) including corporate website redesign with full investors module, videography and photography production, corporate signage rollout, and promotional materials. Developed and implemented company-wide core value system with integrated digital communications. Created company's first digital sustainability report and spearheaded mental health and wellness initiatives. Managed strategic digital planning for 2023 production expansion supporting $40M infrastructure investment, achieving 15% budget efficiency improvement.",
-    image: "/we+are+tacora.webp",
-    tags: ["Communications", "Branding", "Web Design", "Videography", "Digital Strategy", "Sustainability"],
-    year: "2021-2022",
-    client: "Tacora Resources Inc.",
-    role: "Principal Advisor, Brand & Communications",
-    disciplines: ['project', 'brand', 'web'],
-    status: "Live",
-    results: ["$3.8M annual budget managed", "15% budget efficiency gain", "60% better transparency metrics", "45% better retention and wellness reporting"],
-    category: 'professional',
-    links: [
-      {
-        label: "View Website",
-        url: "https://www.tacoraresources.com"
-      }
-    ],
-    partners: [
-      "Agency Partner: Go Robot Interactive Marketing",
-      "Signage Partner: Leaman Signs"
-    ]
+    id: "ai-subject-matter-experts",
+    title: "AISubjectMatterExperts.com",
+    summary: "A trusted hub that matches specialists with vetted remote AI work",
+    description: "A recruitment and lead-generation site run by Livera Labs that connects subject matter experts with legitimate AI training and evaluation platforms. I set the strategy, ethical standards and brand, wrote the content and built it as a code project on Supabase and Netlify, with an AI assistant called Scout to guide experts on the homepage.",
+    tags: ["Supabase", "Netlify", "Conversational AI", "SEO", "Recruitment"],
+    year: "2026",
+    role: "Founder: strategy, brand, content and development",
+    disciplines: ['web', 'ai', 'brand'],
+    status: "In development",
+    category: 'passion',
+    cover: "#0F5B5B"
   },
   {
-    id: "labrador-west-chamber",
-    title: "Labrador West Chamber of Commerce",
-    summary: "Love Local Campaign — Project Manager",
-    description: "As Project Manager under contract with LWCC, successfully led the Chamber in developing and launching its 'Love Local/Support Lab West' initiative during the Covid-19 pandemic. Under funding from ACOA, developed comprehensive strategies and products including the Chamber's 'Connections' digital eMagazine and 'Morning Brew' podcast featuring local businesses. This multi-platform campaign strengthened community ties and provided vital support to local enterprises during challenging times.",
-    image: "/connections.webp",
-    tags: ["Project Management", "Digital Publishing", "Podcast Production", "Community Engagement", "Marketing Strategy"],
-    year: "2020",
-    client: "Labrador West Chamber of Commerce",
-    role: "Project Manager (contract)",
-    disciplines: ['project', 'brand'],
-    status: "Delivered",
-    results: ["Launched the Connections eMagazine", "Launched the Morning Brew podcast", "ACOA-funded programme"],
+    id: "squishopolis",
+    title: "SQUISHOPOLIS",
+    summary: "A squishy-toy store, from slime logo to storefront",
+    description: "A Shopify store selling squishy toys, with a rainbow-slime bubble-letter logo and a playful storefront built in Lovable and connected to Shopify.",
+    tags: ["Shopify", "Lovable", "Logo design", "Retail brand"],
+    year: "2026",
+    role: "Founder: brand, store build and merchandising",
+    disciplines: ['ecom', 'brand'],
+    status: "In development",
+    category: 'passion',
+    cover: "#C2457A"
+  },
+  {
+    id: "bendiksen-airways",
+    title: "Bendiksen Airways",
+    summary: "Brand kit and bilingual website for a podcast host and coach",
+    description: "A brand kit and a WordPress website revamp for Alexander Bendiksen, podcast host and performance coach. The site switches between Norwegian and English, brings every episode together and adds full analytics, while the brand kit sets out his voice, colours, type and how his names work together.",
+    tags: ["WordPress", "Bilingual", "Brand kit", "Analytics"],
+    year: "2026",
+    client: "Alexander Bendiksen",
+    role: "Brand and web designer",
+    disciplines: ['brand', 'web'],
+    status: "In progress",
     category: 'professional',
+    cover: "#1E3A5F",
+    links: [{ label: "Visit bendiksenairways.com", url: "https://bendiksenairways.com" }]
+  },
+  {
+    id: "luneshuset",
+    title: "Luneshuset",
+    summary: "[One line on what Luneshuset sells and who it's for]",
+    description: "[What Luneshuset is, what we are building for its online store, and the platform it runs on.]",
+    tags: ["E-commerce", "Store build"],
+    year: "2026",
+    role: "E-commerce build",
+    disciplines: ['ecom'],
+    status: "In progress",
+    category: 'professional',
+    cover: "#5B3A6B"
+  },
+  {
+    id: "deckwise",
+    title: "DeckWise",
+    summary: "AI-Powered Deck Building Hub",
+    description: "DeckWise is an AI-powered hub for building decks and structures with smart material estimates, project planning, and client management. Vibe Coded with Lovable, Bolt, Claude and Supabase. Features intelligent material calculators, automated cost estimation, project timeline planning, and comprehensive client management tools. Designed to streamline the entire deck construction workflow from initial planning to final build.",
+    image: "/deckwise.png",
+    tags: ["AI", "Vibe Coding", "React", "Claude", "Bolt", "Lovable", "Supabase"],
+    year: "2025-Present",
+    role: "Product and AI-assisted development",
+    disciplines: ['ai', 'product', 'web'],
+    status: "In development",
+    category: 'passion',
     links: [
       {
-        label: "Connections eMagazine — View Launch Issue",
-        url: "https://www.flipsnack.com/labwestchamber/lab-west-chambers-connections-emagazine-issue-1-draft.html?fbclid=IwAR2FoERnUZcdg2OPYtsGWj1G9koSEM_Xcg7Nab24gAwy22I7j7uBF_ZEe84_aem_AZsUg7IbcYojjTXCWBynP2z1PPHAmzgWziONu96z9U7yNoqFIvLLcBU5bN8ouUMIW7Pc4W8YqkkXeOc0bj-gthW8"
-      },
-      {
-        label: "Morning Brew Podcast — Listen to Launch Episode",
-        url: "https://www.podchaser.com/podcasts/the-morning-brew-podcast-labra-1495925"
+        label: "View Live App (In DEV Mode)",
+        url: "https://deckwise.bolt.host/"
       }
-    ],
-    partners: [
-      "Agency Partner: Hello Creative Marketing Studio"
     ]
   },
   {
@@ -345,189 +365,30 @@ export const projects: Project[] = [
     ]
   },
   {
-    id: "vinovault",
-    title: "VinoVault",
-    summary: "Wine Collection Management Application",
-    description: "Full-stack wine collection management application featuring inventory tracking, tasting notes, pairing recommendations, and collection analytics. Built with modern web technologies and responsive design principles. Implements user authentication, image upload capabilities, advanced search and filtering, and data visualization for collection insights. Demonstrates proficiency in database design, RESTful API development, and front-end state management.",
-    image: "/screenshot_2025-12-09_at_1.03.19_pm.png",
-    tags: ["Full-Stack", "React", "Database Design", "UX/UI", "RESTful API"],
-    year: "2024",
-    role: "Full-stack developer",
-    disciplines: ['web'],
-    status: "Final sprint",
-    category: 'student',
-    videoUrl: "https://www.youtube.com/embed/OXvQR9wknqc?rel=0&modestbranding=1",
-    links: [
-      {
-        label: "Watch Project Demo",
-        url: "https://www.youtube.com/watch?v=OXvQR9wknqc"
-      },
-      {
-        label: "View Repository",
-        url: "https://github.com/brendaleearmstrong/S3-fsjs-finalsprint-vinovault"
-      }
-    ]
-  },
-  {
-    id: "nordicform",
-    title: "NordicForm",
-    summary: "Cross Country Ski AI Coach/Performance App",
-    description: "Vibe Coding using Claude, Lovable and Bolt - A Cross Country Ski AI Coach/Performance App that helps skiers track their training sessions, analyze performance metrics, and improve technique. Features personalized recommendations for classic and skating techniques, weather-based training insights, and detailed session history.",
-    image: "/nordicform.png",
-    tags: ["AI", "React", "Vibe Coding", "Sports Tech", "Claude"],
-    year: "2025-Present",
-    role: "Founder, product and AI-assisted development",
-    disciplines: ['ai', 'product', 'web'],
+    id: "roost",
+    title: "Roost",
+    summary: "A chicken incubator tracker for backyard and small-farm hatchers",
+    description: "A web app that tracks eggs through incubation, with admin and general user roles. It starts with chickens and is built to add ducks, quail, turkeys and peafowl, each with their own incubation timelines.",
+    tags: ["Full-stack", "Role-based access", "Agriculture tech"],
+    year: "2026",
+    role: "Product and development",
+    disciplines: ['web', 'product'],
     status: "In development",
     category: 'passion',
-    links: [
-      {
-        label: "View App (In DEV Mode)",
-        url: "https://nordic-form.netlify.app/"
-      }
-    ]
+    cover: "#B5651D"
   },
   {
-    id: "deckwise",
-    title: "DeckWise",
-    summary: "AI-Powered Deck Building Hub",
-    description: "DeckWise is an AI-powered hub for building decks and structures with smart material estimates, project planning, and client management. Vibe Coded with Lovable, Bolt, Claude and Supabase. Features intelligent material calculators, automated cost estimation, project timeline planning, and comprehensive client management tools. Designed to streamline the entire deck construction workflow from initial planning to final build.",
-    image: "/deckwise.png",
-    tags: ["AI", "Vibe Coding", "React", "Claude", "Bolt", "Lovable", "Supabase"],
+    id: "sumsum",
+    title: "SumSum",
+    summary: "[One line on what SumSum does]",
+    description: "[What SumSum is, who it's for and how it's built.]",
+    tags: ["[Stack]"],
     year: "2025-Present",
-    role: "Product and AI-assisted development",
-    disciplines: ['ai', 'product', 'web'],
+    role: "Founder and developer",
+    disciplines: ['product', 'web'],
     status: "In development",
     category: 'passion',
-    links: [
-      {
-        label: "View Live App (In DEV Mode)",
-        url: "https://deckwise.bolt.host/"
-      }
-    ]
-  },
-  {
-    id: "niagara-parks",
-    title: "Niagara Parks Commission",
-    summary: "E-commerce for Ontario's premier tourism destination",
-    description: "As eCommerce Manager for seven years, I ran the online sales platform and revenue strategy for one of Canada's best-known attractions. I led digital transformation work, ran campaigns that drove tourism and visitor engagement, and coordinated cross-functional teams to deliver joined-up digital experiences. With Expedia, we grew the Niagara Parks business significantly through digital and onsite campaigns.",
-    tags: ["E-commerce", "Online revenue", "Channel partners", "Digital marketing", "Team leadership"],
-    year: "2007-2014",
-    client: "Niagara Parks Commission",
-    role: "eCommerce Manager",
-    disciplines: ['ecom', 'project'],
-    status: "Delivered",
-    results: ["Ran e-commerce for a major tourist attraction", "Grew the business on Expedia through digital campaigns", "Led a digital media team"],
-    category: 'professional',
-    cover: "#0D1430"
-  },
-  {
-    id: "kmk-capital",
-    title: "KMK Capital",
-    summary: "One website and lead engine for a group of senior living homes",
-    description: "As Business Development Manager, I redesigned the company website to bring every senior living facility under one roof, then designed and ran integrated marketing campaigns across the properties. Web traffic rose by 140% and lead generation by 55%, on a $150K annual budget.",
-    tags: ["Website redesign", "Lead generation", "Integrated campaigns", "Multi-property"],
-    year: "2014-2019",
-    client: "KMK Capital Inc.",
-    role: "Business Development Manager",
-    disciplines: ['web', 'project', 'brand'],
-    status: "Delivered",
-    results: ["+140% web traffic", "+55% lead generation", "$150K annual budget"],
-    category: 'professional',
     cover: "#2B3A67"
-  },
-  {
-    id: "ai-subject-matter-experts",
-    title: "AISubjectMatterExperts.com",
-    summary: "A trusted hub that matches specialists with vetted remote AI work",
-    description: "A recruitment and lead-generation site run by Livera Labs that connects subject matter experts with legitimate AI training and evaluation platforms. I set the strategy, ethical standards and brand, wrote the content and built it as a code project on Supabase and Netlify, with an AI assistant called Scout to guide experts on the homepage.",
-    tags: ["Supabase", "Netlify", "Conversational AI", "SEO", "Recruitment"],
-    year: "2026",
-    role: "Founder: strategy, brand, content and development",
-    disciplines: ['web', 'ai', 'brand'],
-    status: "In development",
-    category: 'passion',
-    cover: "#0F5B5B"
-  },
-  {
-    id: "ai-evaluation-frameworks",
-    title: "AI model evaluation frameworks",
-    summary: "Rubrics that teach AI models what good work looks like",
-    description: "As an AI trainer I write, code, label and evaluate the work that trains AI models. I built a 42-point rubric for judging AI-generated slide decks on content, storytelling, aesthetics, layout and editability, and a matching multi-criterion method for documents, with structured scoring workbooks and plain-language rationales.",
-    tags: ["AI training", "Evaluation", "Rubric design", "Vibe coding", "Workflow training"],
-    year: "2025-Present",
-    role: "AI trainer and evaluator",
-    disciplines: ['ai'],
-    status: "Ongoing",
-    category: 'professional',
-    cover: "#3A2E5C"
-  },
-  {
-    id: "squishopolis",
-    title: "SQUISHOPOLIS",
-    summary: "A squishy-toy store, from slime logo to storefront",
-    description: "A Shopify store selling squishy toys, with a rainbow-slime bubble-letter logo and a playful storefront built in Lovable and connected to Shopify.",
-    tags: ["Shopify", "Lovable", "Logo design", "Retail brand"],
-    year: "2026",
-    role: "Founder: brand, store build and merchandising",
-    disciplines: ['ecom', 'brand'],
-    status: "In development",
-    category: 'passion',
-    cover: "#C2457A"
-  },
-  {
-    id: "bendiksen-airways",
-    title: "Bendiksen Airways",
-    summary: "Brand kit and bilingual website for a podcast host and coach",
-    description: "A brand kit and a WordPress website revamp for Alexander Bendiksen, podcast host and performance coach. The site switches between Norwegian and English, brings every episode together and adds full analytics, while the brand kit sets out his voice, colours, type and how his names work together.",
-    tags: ["WordPress", "Bilingual", "Brand kit", "Analytics"],
-    year: "2026",
-    client: "Alexander Bendiksen",
-    role: "Brand and web designer",
-    disciplines: ['brand', 'web'],
-    status: "In progress",
-    category: 'professional',
-    cover: "#1E3A5F"
-  },
-  {
-    id: "foodchemy-kids",
-    title: "Foodchemy Kids",
-    summary: "A bilingual recipe lab for ages 8 to 14",
-    description: "A spin-off of Foodchemy for tweens: kid-friendly recipes, an invent-a-recipe lab and food science with badges, with illustration that is fun without being childish. It switches between English and Norwegian and shows each dish's spice level with icons.",
-    tags: ["React", "i18n", "Illustration", "Kids product"],
-    year: "2026",
-    role: "Product lead and developer",
-    disciplines: ['product', 'web'],
-    status: "In development",
-    category: 'passion',
-    cover: "#D9822B"
-  },
-  {
-    id: "livera-labs-brand",
-    title: "Livera Labs brand system",
-    summary: "One master brand, a colour for every division",
-    description: "Brand Guidelines v1.0 for my own technology company: a navy master brand, with each division given its own secondary colour, used across every company website and product.",
-    tags: ["Brand guidelines", "Brand architecture", "Design system"],
-    year: "2026",
-    role: "Founder and brand designer",
-    disciplines: ['brand'],
-    status: "Live",
-    category: 'passion',
-    cover: "#1B2A5A"
-  },
-  {
-    id: "sprinklesquad",
-    title: "SprinkleSquad",
-    summary: "A family chore-and-rewards app, co-designed with kids",
-    description: "A family chore-and-rewards app designed and tested with the children who use it, turning everyday jobs into a game the whole household can share.",
-    tags: ["Product design", "User testing", "Family tech"],
-    year: "2024-Present",
-    role: "Product lead and developer",
-    disciplines: ['product', 'web'],
-    status: "In development",
-    category: 'passion',
-    cover: "#E0A93B",
-    links: [{ label: "View repository", url: "https://github.com/brendaleearmstrong/sprinkle-squad" }]
   }
 ];
 
@@ -751,7 +612,7 @@ export const testimonials: Testimonial[] = [
     quote: "I was involved with Brenda during filming of the new corporate video as part of the new website, rebranding, and communications strategy. Brenda lead the effort and created a superior website and videos with links to employees experiences using social media to raise awareness of Tacora and its journey. She has great enthusiasm, drive, and a positive attitude to make sure the team and all contributors are successful in achieving the team's goals. Brenda contributed to developing a positive image and caring culture at Tacora through projects like a daycare investigation, corporate signage, covid vaccination clinics, and employee survey and actions tracking. All these activities helped build the Tacora experience and bring the workers together to build a positive path forward as a team.",
     author: "Thomas Zwirz",
     role: "Senior Project Manager",
-    company: "Tacora Resources Inc."
+    company: "Iron ore mining company"
   },
   {
     quote: "Brenda was an excellent client who was a pleasure to work with. She is extremely detailed, results oriented, and has a great understanding of digital marketing. Through her strategy and thoughtful creative implementation, we grew the Niagara Parks business on Expedia significantly through digital, onsite campaigns. I would welcome the opportunity to work with Brenda again in the future.",
@@ -1700,3 +1561,10 @@ export const articles: Article[] = [
     `
   }
 ];
+
+const pastEmployers = /tacora|kmk|niagara parks|labrador west/i;
+
+// Recommendations that don't name past employers, for public pages.
+export const publicTestimonials = testimonials.filter(
+  (t) => !pastEmployers.test(t.quote) && !pastEmployers.test(t.company) && t.company !== 'Iron ore mining company'
+);

@@ -41,7 +41,7 @@ export default function Services() {
               </div>
               <div className="flex flex-col gap-5">
                 <p className="text-lg text-slate-body">{d.description}</p>
-                <Link to={`/work?filter=${d.id}`} className="inline-flex items-center gap-2 self-start font-bold">See {count} projects <ArrowRight size={18} aria-hidden="true" /></Link>
+                {count > 0 && <Link to={`/work?filter=${d.id}`} className="inline-flex items-center gap-2 self-start font-bold">See {count} {count === 1 ? 'project' : 'projects'} <ArrowRight size={18} aria-hidden="true" /></Link>}
               </div>
               <ul className="flex flex-col gap-2.5 text-[15px]">
                 {includes[d.id].map((x) => <li key={x} className="flex gap-2.5"><Check size={18} className="mt-0.5 shrink-0 text-berry" aria-hidden="true" />{x}</li>)}

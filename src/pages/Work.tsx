@@ -10,7 +10,7 @@ export default function Work() {
   const list = active === 'all' ? projects : projects.filter((p) => p.disciplines.includes(active));
   const current = disciplines.find((d) => d.id === active);
 
-  const tabs: { id: Discipline | 'all'; label: string }[] = [{ id: 'all', label: 'All work' }, ...disciplines.map((d) => ({ id: d.id, label: d.short }))];
+  const tabs: { id: Discipline | 'all'; label: string }[] = [{ id: 'all', label: 'All work' }, ...disciplines.filter((d) => projects.some((p) => p.disciplines.includes(d.id))).map((d) => ({ id: d.id, label: d.short }))];
 
   return (
     <>
@@ -18,7 +18,7 @@ export default function Work() {
         <div className="wrap flex flex-col gap-6 pb-16 pt-16 lg:pb-20 lg:pt-20">
           <p className="kicker text-berry-light">My Work</p>
           <h1 className="h-display max-w-4xl text-[44px] md:text-[72px]">Products I've built, brands I've shaped, projects I've led.</h1>
-          <p className="max-w-2xl text-xl text-slate-night">My own products, corporate work and client builds, sorted by the six things I do.</p>
+          <p className="max-w-2xl text-xl text-slate-night">My own products and client builds, sorted by what I do. More are on the way.</p>
         </div>
       </section>
 

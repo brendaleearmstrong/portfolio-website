@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { experience, education, certifications, testimonials } from '../data/portfolio';
+import { experience, education, certifications, publicTestimonials } from '../data/portfolio';
 import HireCta from '../components/HireCta';
 
 export default function About() {
@@ -10,7 +10,7 @@ export default function About() {
           <div className="flex min-w-0 flex-[999_1_520px] flex-col justify-center gap-6 pb-16">
             <p className="kicker text-berry-light">About</p>
             <h1 className="h-display text-[44px] md:text-[72px]">Marketer by training. Developer by choice. Builder by nature.</h1>
-            <p className="max-w-2xl text-xl text-slate-night">I've worked in digital since 2002. I ran e-commerce for Niagara Parks, grew web traffic 140% at KMK Capital and led a $3.8M brand budget at Tacora Resources. Along the way I learned to build what I was selling, so I went back to school for full-stack development and DevOps.</p>
+            <p className="max-w-2xl text-xl text-slate-night">I've worked in digital since 2002. I've run e-commerce for a major tourist attraction, grown a company's web traffic by 140% and led a $3.8M brand and communications budget. Along the way I learned to build what I was selling, so I went back to school for full-stack development and DevOps.</p>
             <p className="max-w-2xl text-xl text-slate-night">Today I run Livera Labs Inc., a company building e-commerce and lifestyle apps, and I train and evaluate AI models. I'm Canadian, based in Norway, and I work with teams anywhere.</p>
             <div className="flex flex-wrap gap-3"><Link to="/contact?type=role" className="btn-berry">Hire me!</Link><Link to="/work" className="btn-ghost-light">See my work</Link></div>
           </div>
@@ -67,7 +67,7 @@ export default function About() {
       <section id="testimonials" className="wrap py-24">
         <div className="mb-12 flex flex-col gap-3.5"><p className="kicker text-berry">Recommendations</p><h2 className="h-section">What people say</h2></div>
         <div className="columns-1 gap-10 md:columns-2">
-          {testimonials.map((t) => (
+          {publicTestimonials.map((t) => (
             <figure key={t.author} className="mb-10 break-inside-avoid border-t-2 border-ink pt-6">
               <blockquote className="text-lg leading-relaxed text-slate-body">“{t.quote}”</blockquote>
               <figcaption className="mt-5 text-[15px]"><span className="block font-bold">{t.author}</span><span className="text-slate-muted">{t.role}{t.company ? `, ${t.company}` : ''}</span></figcaption>

@@ -1,27 +1,21 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { projects, disciplines, articles } from '../data/portfolio';
+import { projects, disciplines, articles, publicTestimonials } from '../data/portfolio';
 import ProjectCard, { ProjectCover } from '../components/ProjectCard';
 import HireCta from '../components/HireCta';
 
 const proof = [
-  { figure: '+140%', label: 'web traffic after I rebuilt KMK Capital’s website' },
-  { figure: '+55%', label: 'more leads from my integrated campaigns at KMK Capital' },
-  { figure: '$3.8M', label: 'annual brand and communications budget I ran at Tacora' },
+  { figure: '+140%', label: 'web traffic after I rebuilt a multi-site company website' },
+  { figure: '+55%', label: 'more leads from integrated campaigns I designed and ran' },
+  { figure: '$3.8M', label: 'annual brand and communications budget I led' },
   { figure: '20+ yrs', label: 'in digital, from e-commerce manager to full-stack developer' },
 ];
 
-const quotes = [
-  { quote: 'Brenda lead the effort and created a superior website and videos… She has great enthusiasm, drive, and a positive attitude to make sure the team and all contributors are successful.', author: 'Thomas Zwirz', role: 'Senior Project Manager, Tacora Resources' },
-  { quote: 'Through her strategy and thoughtful creative implementation, we grew the Niagara Parks business on Expedia significantly through digital, onsite campaigns.', author: 'Tobias Berger', role: 'Senior Media Manager, Expedia' },
-  { quote: 'A great strategic out of the box thinker when it comes to utilizing technology to give her the competitive advantage… Often surpassing revenue expectations.', author: 'Sam Khan', role: 'Senior Partner, iStorm New Media' },
-];
-
-const employers = ['Tacora Resources', 'KMK Capital', 'Niagara Parks Commission', 'Labrador West Chamber of Commerce', 'Livera Labs Inc.'];
+const industries = ['Tourism & attractions', 'Mining & natural resources', 'Senior living', 'Economic development', 'Tech start-ups'];
 
 export default function Home() {
   const featured = projects.find((p) => p.id === 'foodchemy')!;
-  const selected = ['tacora-resources', 'kmk-capital', 'niagara-parks', 'ai-subject-matter-experts', 'misight-platform', 'nordicform']
+  const selected = ['ai-subject-matter-experts', 'squishopolis', 'bendiksen-airways', 'deckwise', 'misight-platform', 'roost']
     .map((id) => projects.find((p) => p.id === id)!)
     .filter(Boolean);
 
@@ -47,7 +41,7 @@ export default function Home() {
             </p>
           </div>
           <div className="relative flex-[1_1_340px] self-end lg:max-w-[460px]">
-            <img src="/brenda-portrait.jpg" alt="Brenda Armstrong" className="block aspect-[4/5] w-full rounded-t-lg object-cover object-[55%_0%]" />
+            <img src="/brenda-professional.png" alt="Brenda Armstrong" className="block aspect-[4/5] w-full rounded-t-lg object-cover object-[50%_8%]" />
           </div>
         </div>
       </section>
@@ -103,10 +97,10 @@ export default function Home() {
           </div>
           <div className="border-t-2 border-ink">
             {disciplines.map((d, i) => (
-              <Link key={d.id} to={`/work?filter=${d.id}`} className="group grid items-baseline gap-x-10 gap-y-2 border-b border-slate-line py-7 text-ink no-underline md:grid-cols-[1.1fr_1.4fr_auto]">
+              <Link key={d.id} to={projects.some((p) => p.disciplines.includes(d.id)) ? `/work?filter=${d.id}` : `/services#${d.id}`} className="group grid items-baseline gap-x-10 gap-y-2 border-b border-slate-line py-7 text-ink no-underline md:grid-cols-[1.1fr_1.4fr_auto]">
                 <span className="text-2xl font-extrabold tracking-tight md:text-[26px]"><span className="text-berry">{String(i + 1).padStart(2, '0')} </span>{d.label}</span>
                 <span className="text-slate-body">{d.description}</span>
-                <span className="inline-flex items-center gap-1.5 text-sm font-bold group-hover:underline">See the work <ArrowRight size={16} aria-hidden="true" /></span>
+                <span className="inline-flex items-center gap-1.5 text-sm font-bold group-hover:underline">{projects.some((p) => p.disciplines.includes(d.id)) ? 'See the work' : 'Ask me about it'} <ArrowRight size={16} aria-hidden="true" /></span>
               </Link>
             ))}
           </div>
@@ -115,15 +109,15 @@ export default function Home() {
       </section>
 
       <section className="wrap py-24 lg:py-28">
-        <p className="kicker mb-6 text-slate-soft">Where I've done the work</p>
+        <p className="kicker mb-6 text-slate-soft">Industries I've worked in</p>
         <ul className="flex flex-wrap gap-x-10 gap-y-3 text-2xl font-bold tracking-tight text-ink md:text-[28px]">
-          {employers.map((e) => <li key={e}>{e}</li>)}
+          {industries.map((e) => <li key={e}>{e}</li>)}
         </ul>
         <div className="mt-16 grid gap-10 md:grid-cols-3">
-          {quotes.map((q) => (
+          {publicTestimonials.slice(0, 3).map((q) => (
             <figure key={q.author} className="flex flex-col gap-5 border-t-2 border-ink pt-6">
-              <blockquote className="text-lg leading-relaxed text-slate-body">“{q.quote}”</blockquote>
-              <figcaption className="mt-auto text-[15px]"><span className="block font-bold text-ink">{q.author}</span><span className="text-slate-muted">{q.role}</span></figcaption>
+              <blockquote className="text-lg leading-relaxed text-slate-body">“{q.quote.length > 260 ? q.quote.slice(0, q.quote.lastIndexOf(' ', 250)) + '…' : q.quote}”</blockquote>
+              <figcaption className="mt-auto text-[15px]"><span className="block font-bold text-ink">{q.author}</span><span className="text-slate-muted">{q.role}{q.company ? `, ${q.company}` : ''}</span></figcaption>
             </figure>
           ))}
         </div>
