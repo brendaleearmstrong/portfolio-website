@@ -305,10 +305,10 @@ export const projects: Project[] = [
     links: [{ label: "Visit bendiksenairways.com", url: "https://bendiksenairways.com" }]
   },
   {
-    id: "luneshuset",
-    title: "Luneshuset",
-    summary: "[One line on what Luneshuset sells and who it's for]",
-    description: "[What Luneshuset is, what we are building for its online store, and the platform it runs on.]",
+    id: "lunehuset",
+    title: "Lunehuset",
+    summary: "[One line on what Lunehuset sells and who it's for]",
+    description: "[What Lunehuset is, what we are building for its online store, and the platform it runs on.]",
     tags: ["E-commerce", "Store build"],
     year: "2026",
     role: "E-commerce build",
