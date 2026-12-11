@@ -32,15 +32,12 @@ export default function Home() {
         />
         <div className="wrap relative grid lg:grid-cols-[1.15fr_1fr]">
           <div className="flex min-w-0 flex-col gap-7 py-16 lg:py-28">
-            <div className="flex flex-col gap-2">
-              <p className="text-[30px] font-extrabold leading-none tracking-tight text-ink sm:text-[36px]">Brenda Armstrong<span className="text-berry">.</span></p>
-              <p className="kicker text-berry">Digital Architect</p>
-            </div>
+            <p className="text-[22px] font-semibold text-ink sm:text-2xl">Hei! I'm Brenda, <span className="text-berry">a Digital Architect.</span></p>
             <h1 className="h-display text-[44px] [text-wrap:balance] sm:text-[60px] lg:text-[68px] xl:text-[80px]">
               I turn ideas into digital products that <em className="font-medium italic text-berry">launch</em> and <em className="font-medium italic text-berry">sell.</em>
             </h1>
             <p className="max-w-xl text-xl leading-relaxed text-slate-body">
-              Strategy, brand, full-stack code, e-commerce and AI, joined up by one person. Full-stack developer, DevOps specialist and marketer with 20+ years in digital.
+              Part marketer, part full-stack developer, fully hooked on making things work. After 20+ years in digital, I can take your idea from the whiteboard to the checkout, and write the code in between.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link to="/employers" className="btn-berry">Hire me!</Link>
@@ -48,7 +45,7 @@ export default function Home() {
             </div>
             <p className="flex items-center gap-2.5 text-[15px] text-slate-body">
               <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#2F9D6A]" />
-              Open to full-time roles and projects · Remote or Norway
+              Open to full-time roles and fun projects · Remote, or from my corner of Norway
             </p>
           </div>
         </div>
@@ -58,9 +55,9 @@ export default function Home() {
       <section aria-label="Choose your path" className="bg-ink text-white">
         <div className="wrap grid md:grid-cols-3">
           {[
-            { to: '/employers', k: 'Hiring?', t: 'For Employers', d: 'Roles I fit, results, experience and recommendations.' },
-            { to: '/clients', k: 'Need something built?', t: 'For Clients', d: 'Six services, and project or retainer options.' },
-            { to: '/work', k: 'Want to see the work?', t: "What I've built", d: 'Products, brands and online stores, by discipline.' },
+            { to: '/employers', k: 'Hiring?', t: 'Hire me', d: "Roles I'd thrive in, the results I've delivered, and what people say about me." },
+            { to: '/clients', k: 'Got a project?', t: 'Work with me', d: "Tell me what you're building. I'll bring strategy, design and code." },
+            { to: '/work', k: 'Just curious?', t: 'See my work', d: "Apps, brands and online shops I've built, a few still in the oven." },
           ].map((p, i) => (
             <Link key={p.to} to={p.to} className={`group flex flex-col gap-2 py-10 text-white no-underline md:px-8 ${i === 0 ? 'md:pl-0' : 'border-t border-slate-rule md:border-l md:border-t-0'}`}>
               <span className="kicker text-berry-light">{p.k}</span>
@@ -85,8 +82,8 @@ export default function Home() {
       <section className="wrap pt-24 lg:pt-28">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col gap-3.5">
-            <p className="kicker text-berry">Work</p>
-            <h2 className="h-section">Work, by discipline</h2>
+            <p className="kicker text-berry">My work</p>
+            <h2 className="h-section">Things I've made</h2>
           </div>
           <Link to="/work" className="inline-flex items-center gap-2 font-bold">See all work <ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
@@ -125,10 +122,10 @@ export default function Home() {
         <div className="wrap">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
             <div className="flex flex-col gap-3.5">
-              <p className="kicker text-berry">For Clients</p>
-              <h2 className="h-section">What I can do for you</h2>
+              <p className="kicker text-berry">Work with me</p>
+              <h2 className="h-section">How I can help</h2>
             </div>
-            <p className="max-w-md text-slate-muted">Hire me full-time, or bring me in for a project or a retainer.</p>
+            <p className="max-w-md text-slate-muted">Hire me full-time, or bring me in for a project. Either way, you get one person who speaks both marketing and code.</p>
           </div>
           <div className="border-t-2 border-ink">
             {disciplines.map((d, i) => (
@@ -139,12 +136,12 @@ export default function Home() {
               </Link>
             ))}
           </div>
-          <div className="mt-10"><Link to="/clients" className="btn-ghost">Services and ways to work</Link></div>
+          <div className="mt-10"><Link to="/clients" className="btn-ghost">See how we could work together</Link></div>
         </div>
       </section>
 
       <section className="wrap py-24 lg:py-28">
-        <p className="kicker mb-6 text-slate-soft">Industries I've worked in</p>
+        <p className="kicker mb-6 text-slate-soft">Where I've rolled up my sleeves</p>
         <ul className="flex flex-wrap gap-x-10 gap-y-3 text-2xl font-bold tracking-tight text-ink md:text-[28px]">
           {industries.map((e) => <li key={e}>{e}</li>)}
         </ul>
@@ -156,14 +153,14 @@ export default function Home() {
             </figure>
           ))}
         </div>
-        <Link to="/employers#recommendations" className="mt-10 inline-flex items-center gap-2 font-bold">Read all recommendations <ArrowRight size={18} aria-hidden="true" /></Link>
+        <Link to="/employers#recommendations" className="mt-10 inline-flex items-center gap-2 font-bold">Read more kind words <ArrowRight size={18} aria-hidden="true" /></Link>
       </section>
 
       <section className="border-t border-slate-line">
         <div className="wrap flex flex-wrap gap-16 py-24 lg:py-28">
           <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-7">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="flex flex-col gap-3.5"><p className="kicker text-berry">Notes from the build</p><h2 className="text-[34px] font-extrabold leading-none tracking-tight md:text-[48px]">My Blog</h2></div>
+              <div className="flex flex-col gap-3.5"><p className="kicker text-berry">Notes from the build</p><h2 className="text-[34px] font-extrabold leading-none tracking-tight md:text-[48px]">Fresh from the blog</h2></div>
               <Link to="/blog" className="inline-flex items-center gap-2 font-bold">All posts <ArrowRight size={18} aria-hidden="true" /></Link>
             </div>
             <div className="grid gap-8 md:grid-cols-3">
@@ -180,7 +177,7 @@ export default function Home() {
             <div className="flex flex-col gap-3">
               <p className="kicker text-berry-light">Free to download</p>
               <h2 className="text-[34px] font-extrabold leading-none tracking-tight">My eBooks &amp; Guides</h2>
-              <p className="text-slate-night">Practical playbooks on vibe coding, AI and digital transformation for small teams.</p>
+              <p className="text-slate-night">Practical, no-jargon playbooks on vibe coding, AI and going digital. Free, because good ideas should travel.</p>
             </div>
             <Link to="/guides" className="btn-white self-start">Browse the guides</Link>
           </div>

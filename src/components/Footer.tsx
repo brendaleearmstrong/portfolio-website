@@ -8,14 +8,14 @@ export default function Footer() {
       <div className="wrap grid gap-10 border-t border-slate-rule py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="flex flex-col gap-3">
           <Link to="/" className="text-xl font-extrabold text-white">Brenda Armstrong<span className="text-berry-light">.</span></Link>
-          <p className="max-w-sm text-[15px]">Digital Architect. Full-stack developer, DevOps specialist and marketer, based in Norway and working with teams anywhere.</p>
+          <p className="max-w-sm text-[15px]">Digital Architect. Part marketer, part developer, happiest when an idea turns into something people actually use. Based in Norway, working with teams anywhere.</p>
         </div>
         <nav aria-label="Footer" className="flex flex-col gap-2 text-[15px]">
-          <Link to="/work" className="text-white hover:underline">Work</Link>
-          <Link to="/employers" className="text-white hover:underline">For Employers</Link>
-          <Link to="/clients" className="text-white hover:underline">For Clients</Link>
-          <Link to="/resources" className="text-white hover:underline">Resources</Link>
-          <Link to="/about" className="text-white hover:underline">About</Link>
+          <Link to="/work" className="text-white hover:underline">My work</Link>
+          <Link to="/employers" className="text-white hover:underline">Hire me</Link>
+          <Link to="/clients" className="text-white hover:underline">Work with me</Link>
+          <Link to="/resources" className="text-white hover:underline">Guides &amp; blog</Link>
+          <Link to="/about" className="text-white hover:underline">About me</Link>
         </nav>
         <div className="flex flex-col gap-3 text-[15px]">
           <a href={`mailto:${personalInfo.email}`} className="inline-flex items-center gap-2 text-white hover:underline"><Mail size={18} aria-hidden="true" />{personalInfo.email}</a>

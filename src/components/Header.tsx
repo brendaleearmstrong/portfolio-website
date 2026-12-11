@@ -3,11 +3,11 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
 const nav = [
-  { to: '/work', label: 'Work' },
-  { to: '/employers', label: 'For Employers' },
-  { to: '/clients', label: 'For Clients' },
-  { to: '/resources', label: 'Resources' },
-  { to: '/about', label: 'About' },
+  { to: '/work', label: 'My work' },
+  { to: '/employers', label: 'Hire me' },
+  { to: '/clients', label: 'Work with me' },
+  { to: '/resources', label: 'Guides & blog' },
+  { to: '/about', label: 'About me' },
 ];
 
 export default function Header() {
@@ -27,7 +27,7 @@ export default function Header() {
               {n.label}
             </NavLink>
           ))}
-          <Link to="/contact" className="btn-berry min-h-[44px] px-5">Get in touch</Link>
+          <Link to="/contact" className="btn-berry min-h-[44px] px-5">Say hei!</Link>
         </nav>
         <button type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-md lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <X size={24} /> : <Menu size={24} />}
@@ -39,7 +39,7 @@ export default function Header() {
             {nav.map((n) => (
               <NavLink key={n.to} to={n.to} className="py-3 text-lg font-semibold text-white">{n.label}</NavLink>
             ))}
-            <Link to="/contact" className="btn-berry mt-4">Get in touch</Link>
+            <Link to="/contact" className="btn-berry mt-4">Say hei!</Link>
           </div>
         </nav>
       )}

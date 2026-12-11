@@ -7,9 +7,9 @@ export default function Resources() {
     <>
       <section className="border-b border-slate-line bg-mist">
         <div className="wrap flex flex-col gap-6 pb-14 pt-16 lg:pt-20">
-          <p className="kicker text-berry">Resources</p>
-          <h1 className="h-display max-w-4xl text-[44px] [text-wrap:balance] md:text-[68px]">Guides and notes from the work I do.</h1>
-          <p className="max-w-2xl text-xl text-slate-body">Free, plain-language reading on AI, building products and digital growth.</p>
+          <p className="kicker text-berry">Guides &amp; blog</p>
+          <h1 className="h-display max-w-4xl text-[44px] [text-wrap:balance] md:text-[68px]">Free reading, no jargon.</h1>
+          <p className="max-w-2xl text-xl text-slate-body">What I've learned about AI, building products and growing online, written so you can actually use it.</p>
         </div>
       </section>
       <section className="wrap grid gap-16 py-20 lg:grid-cols-2">

@@ -17,16 +17,16 @@ export default function Employers() {
       <section className="border-b border-slate-line bg-mist">
         <div className="wrap grid items-end gap-12 pt-16 lg:grid-cols-[1.4fr_1fr] lg:pt-20">
           <div className="flex flex-col gap-6 pb-14">
-            <p className="kicker text-berry">For Employers</p>
-            <h1 className="h-display text-[44px] [text-wrap:balance] md:text-[68px]">The person who can plan it, build it and sell it.</h1>
-            <p className="max-w-2xl text-xl text-slate-body">I'm looking for a full-time role where marketing, product and engineering meet. Remote, or based in Norway.</p>
+            <p className="kicker text-berry">Hire me</p>
+            <h1 className="h-display text-[44px] [text-wrap:balance] md:text-[68px]">Need someone who can plan it, build it and sell it? Hi.</h1>
+            <p className="max-w-2xl text-xl text-slate-body">I'm looking for a full-time team where marketing, product and engineering sit at the same table. I'll bring the strategy, the code and the good energy. Remote, or from Norway.</p>
             <div className="flex flex-wrap gap-3">
               <Link to="/contact?type=role" className="btn-berry">Hire me!</Link>
               <a href="#" className="btn-ghost gap-2"><Download size={18} aria-hidden="true" />Download my CV</a>
             </div>
           </div>
           <div className="flex flex-col gap-3 pb-14">
-            <p className="kicker text-slate-soft">Roles I'm a fit for</p>
+            <p className="kicker text-slate-soft">Roles I'd thrive in</p>
             <ul className="flex flex-col">
               {roles.map((r) => <li key={r} className="border-t border-slate-line py-3 text-lg font-semibold">{r}</li>)}
             </ul>
@@ -47,7 +47,7 @@ export default function Employers() {
 
       <section className="wrap py-24">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div className="flex flex-col gap-3.5"><p className="kicker text-berry">What I bring</p><h2 className="h-section">Six skills, one hire</h2></div>
+          <div className="flex flex-col gap-3.5"><p className="kicker text-berry">What I bring</p><h2 className="h-section">Six skills, one hire (great value!)</h2></div>
           <Link to="/work" className="inline-flex items-center gap-2 font-bold">See the work <ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
         <div className="grid gap-px overflow-hidden rounded-xl border border-slate-line bg-slate-line md:grid-cols-2 lg:grid-cols-3">
@@ -104,7 +104,7 @@ export default function Employers() {
       </section>
 
       <section id="recommendations" className="wrap py-24">
-        <div className="mb-12 flex flex-col gap-3.5"><p className="kicker text-berry">Recommendations</p><h2 className="h-section">What people say</h2></div>
+        <div className="mb-12 flex flex-col gap-3.5"><p className="kicker text-berry">Recommendations</p><h2 className="h-section">Kind words</h2></div>
         <div className="columns-1 gap-10 md:columns-2">
           {publicTestimonials.map((t) => (
             <figure key={t.author} className="mb-10 break-inside-avoid border-t-2 border-ink pt-6">
