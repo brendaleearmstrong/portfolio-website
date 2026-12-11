@@ -40,8 +40,10 @@ export default function Home() {
               Open to full-time roles and projects · Remote or Norway
             </p>
           </div>
-          <div className="relative flex-[1_1_340px] self-end lg:max-w-[460px]">
-            <img src="/brenda-professional.png" alt="Brenda Armstrong" className="block aspect-[4/5] w-full rounded-t-lg object-cover object-[50%_8%]" />
+          <div className="relative -mt-6 flex flex-[1_1_340px] justify-center self-end xl:mt-0 xl:max-w-[560px] xl:flex-[0_0_540px]">
+            <div aria-hidden="true" className="absolute bottom-[-10%] left-1/2 aspect-square w-[100%] -translate-x-1/2 rounded-full bg-berry" />
+            <div aria-hidden="true" className="absolute bottom-[-10%] left-1/2 aspect-square w-[100%] -translate-x-1/2 rounded-full bg-gradient-to-t from-ink/40 to-transparent" />
+            <img src="/brenda-cutout.webp" alt="Brenda Armstrong" width="691" height="1074" className="relative block w-full max-w-[440px] xl:max-w-none" />
           </div>
         </div>
       </section>
