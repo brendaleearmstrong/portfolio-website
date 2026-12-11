@@ -37,7 +37,16 @@ export default function ProjectDetail() {
 
       <section className="wrap grid gap-14 py-20 lg:grid-cols-[1.6fr_1fr]">
         <div className="flex flex-col gap-8">
-          <p className="text-xl leading-relaxed text-slate-body">{project.description}</p>
+          <div>
+            <h2 className="kicker mb-4 text-berry">Project overview</h2>
+            <p className="text-xl leading-relaxed text-slate-body">{project.description}</p>
+          </div>
+          <div>
+            <h2 className="kicker mb-4 text-berry">Tech stack</h2>
+            <ul className="flex flex-wrap gap-2">
+              {project.stack.map((t) => <li key={t} className="rounded-md bg-ink px-3.5 py-2 text-[15px] font-semibold text-white">{t}</li>)}
+            </ul>
+          </div>
           {project.results && (
             <div>
               <h2 className="kicker mb-4 text-berry">Results</h2>
@@ -59,7 +68,7 @@ export default function ProjectDetail() {
           {project.client && <div><dt className="kicker text-[12px] text-slate-soft">Client</dt><dd className="mt-1 font-semibold">{project.client}</dd></div>}
           <div><dt className="kicker text-[12px] text-slate-soft">When</dt><dd className="mt-1 font-semibold">{project.year}</dd></div>
           {project.status && <div><dt className="kicker text-[12px] text-slate-soft">Status</dt><dd className="mt-1 font-semibold">{project.status}</dd></div>}
-          <div><dt className="kicker text-[12px] text-slate-soft">Skills and tools</dt><dd className="mt-2 flex flex-wrap gap-2">{project.tags.map((t) => <span key={t} className="rounded-full border border-[#C9C6D0] bg-white px-3 py-1 text-[13px] font-medium">{t}</span>)}</dd></div>
+          <div><dt className="kicker text-[12px] text-slate-soft">Skills</dt><dd className="mt-2 flex flex-wrap gap-2">{project.tags.map((t) => <span key={t} className="rounded-full border border-[#C9C6D0] bg-white px-3 py-1 text-[13px] font-medium">{t}</span>)}</dd></div>
           {project.partners && <div><dt className="kicker text-[12px] text-slate-soft">Partners</dt><dd className="mt-1 flex flex-col gap-1 font-semibold">{project.partners.map((p) => <span key={p}>{p}</span>)}</dd></div>}
         </dl>
       </section>

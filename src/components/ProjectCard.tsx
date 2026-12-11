@@ -28,6 +28,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       <span className="kicker text-[12px] text-berry">{disciplineLabels(project)}</span>
       <h3 className="text-[23px] font-bold leading-tight tracking-tight group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{project.title}</h3>
       <p className="text-base text-slate-body">{project.summary}</p>
+      <p className="text-sm text-slate-muted"><span className="font-semibold text-ink">Stack:</span> {project.stack.join(' · ')}</p>
       {project.results && project.results.length > 0 && (
         <p className="text-sm font-semibold text-ink">{project.results.slice(0, 2).join(' · ')}</p>
       )}

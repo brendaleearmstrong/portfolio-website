@@ -27,8 +27,8 @@ export default function Home() {
           alt="Brenda Armstrong"
           width="763"
           height="1155"
-          className="pointer-events-none absolute bottom-0 right-[max(0px,calc((100vw-1280px)/2))] hidden h-[90%] w-auto max-w-none object-cover lg:block"
-          style={{ maskImage: 'linear-gradient(to right, transparent 0%, #000 22%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 14%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 22%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 14%)', maskComposite: 'intersect', WebkitMaskComposite: 'source-in' }}
+          className="pointer-events-none absolute bottom-0 right-[max(0px,calc((100vw-1280px)/2))] hidden h-full w-auto max-w-none object-cover lg:block"
+          style={{ maskImage: 'linear-gradient(to right, transparent 0%, #000 22%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 7%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 22%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 7%)', maskComposite: 'intersect', WebkitMaskComposite: 'source-in' }}
         />
         <div className="wrap relative grid lg:grid-cols-[1.15fr_1fr]">
           <div className="flex min-w-0 flex-col gap-7 py-16 lg:py-28">

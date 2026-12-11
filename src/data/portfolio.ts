@@ -247,6 +247,7 @@ export interface Project {
   videoUrl?: string;
   category: 'professional' | 'student' | 'passion';
   cover?: string;
+  stack: string[];
 }
 
 export const projects: Project[] = [
@@ -261,7 +262,8 @@ export const projects: Project[] = [
     disciplines: ['product', 'web', 'brand'],
     status: "In development",
     category: 'passion',
-    cover: "#8C1D40"
+    cover: "#8C1D40",
+    stack: ["React", "Node.js", "Express", "PostgreSQL (PERN)", "Supabase", "Netlify"]
   },
   {
     id: "ask-scout",
@@ -274,7 +276,8 @@ export const projects: Project[] = [
     disciplines: ['ai', 'web'],
     status: "In development",
     category: 'passion',
-    cover: "#3A2E5C"
+    cover: "#3A2E5C",
+    stack: ["Zapier AI agent", "Notion", "Notion API", "Website chat embed"]
   },
   {
     id: "ai-subject-matter-experts",
@@ -287,7 +290,8 @@ export const projects: Project[] = [
     disciplines: ['ai', 'web', 'brand'],
     status: "In development",
     category: 'passion',
-    cover: "#0F5B5B"
+    cover: "#0F5B5B",
+    stack: ["Supabase (PostgreSQL)", "Netlify", "HubSpot CRM", "Zapier", "Notion", "GitHub"]
   },
   {
     id: "squishopolis",
@@ -301,7 +305,8 @@ export const projects: Project[] = [
     status: "In development",
     category: 'passion',
     cover: "#C2457A",
-    image: "/squishopolis.jpg"
+    image: "/squishopolis.jpg",
+    stack: ["Lovable", "React", "TypeScript", "Tailwind CSS", "Shopify Storefront"]
   },
   {
     id: "bendiksen-airways",
@@ -317,7 +322,8 @@ export const projects: Project[] = [
     category: 'professional',
     cover: "#1E3A5F",
     image: "/bendiksen-airways.jpg",
-    links: [{ label: "Visit bendiksenairways.com", url: "https://bendiksenairways.com" }]
+    links: [{ label: "Visit bendiksenairways.com", url: "https://bendiksenairways.com" }],
+    stack: ["WordPress", "Custom PHP theme", "Custom coaching plugin", "RSS + YouTube sync", "Bilingual NO/EN"]
   },
   {
     id: "lunehuset",
@@ -330,7 +336,8 @@ export const projects: Project[] = [
     disciplines: ['ecom', 'brand'],
     status: "In development",
     category: 'professional',
-    cover: "#5B3A6B"
+    cover: "#5B3A6B",
+    stack: ["Platform to be confirmed"]
   },
   {
     id: "littles-and-mamas",
@@ -343,7 +350,8 @@ export const projects: Project[] = [
     disciplines: ['ecom'],
     status: "Ongoing",
     category: 'professional',
-    cover: "#B4536B"
+    cover: "#B4536B",
+    stack: ["Platform to be confirmed"]
   },
   {
     id: "hygge-and-maple",
@@ -356,7 +364,8 @@ export const projects: Project[] = [
     disciplines: ['ecom', 'brand'],
     status: "Coming soon",
     category: 'passion',
-    cover: "#7A4B2A"
+    cover: "#7A4B2A",
+    stack: ["Platform to be confirmed"]
   },
   {
     id: "deckwise",
@@ -375,7 +384,8 @@ export const projects: Project[] = [
         label: "View Live App (In DEV Mode)",
         url: "https://deckwise.bolt.host/"
       }
-    ]
+    ],
+    stack: ["React", "TypeScript", "Supabase", "Claude", "Bolt", "Lovable"]
   },
   {
     id: "misight-platform",
@@ -403,13 +413,14 @@ export const projects: Project[] = [
         label: "Backend Repository",
         url: "https://github.com/brendaleearmstrong/S4-Final-BackEnd"
       }
-    ]
+    ],
+    stack: ["Java", "Spring Boot", "React", "REST APIs", "AWS"]
   },
   {
     id: "sprinklesquad",
     title: "SprinkleSquad",
     summary: "A family chore-and-rewards app, co-designed with kids",
-    description: "A family chore-and-rewards app designed and tested with the children who use it, turning everyday jobs into a game the whole household can share.",
+    description: "A gamified chore-and-rewards web app for families. Parents create tasks and rewards; kids complete tasks to earn sprinkles, level up and redeem rewards. The whole experience is themed around sweets, with bright colours, playful animation and sound effects, and it was designed and tested with the children who use it.",
     tags: ["Product design", "User testing", "Family tech"],
     year: "2024-Present",
     role: "Product lead and developer",
@@ -417,7 +428,8 @@ export const projects: Project[] = [
     status: "In development",
     category: 'passion',
     cover: "#E0A93B",
-    links: [{ label: "View repository", url: "https://github.com/brendaleearmstrong/sprinkle-squad" }]
+    links: [{ label: "View repository", url: "https://github.com/brendaleearmstrong/sprinkle-squad" }],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui", "Supabase", "Framer Motion"]
   },
   {
     id: "vinovault",
@@ -442,20 +454,22 @@ export const projects: Project[] = [
         label: "View Repository",
         url: "https://github.com/brendaleearmstrong/S3-fsjs-finalsprint-vinovault"
       }
-    ]
+    ],
+    stack: ["React", "Node.js", "REST API", "Database design"]
   },
   {
     id: "roost",
     title: "Roost",
-    summary: "A chicken incubator tracker for backyard and small-farm hatchers",
-    description: "A web app that tracks eggs through incubation, with admin and general user roles. It starts with chickens and is built to add ducks, quail, turkeys and peafowl, each with their own incubation timelines.",
-    tags: ["Full-stack", "Role-based access", "Agriculture tech"],
+    summary: "An offline incubator tracker for backyard poultry keepers",
+    description: "A desktop app that follows eggs from setting to hatch: batches, hatch dates, daily temperature, humidity and turning, candling notes and hatch results. It covers chickens, ducks, quail, turkeys, peafowl and more, with breeds managed by an admin and separate admin and general user accounts. It runs fully offline, with no external services.",
+    tags: ["Desktop app", "Role-based access", "Offline-first", "Agriculture tech"],
     year: "2026",
     role: "Product and development",
     disciplines: ['web', 'product'],
-    status: "In development",
+    status: "Built",
     category: 'passion',
-    cover: "#B5651D"
+    cover: "#B5651D",
+    stack: ["Python 3", "Tkinter", "SQLite", "unittest"]
   },
   {
     id: "sumsum",
@@ -469,7 +483,8 @@ export const projects: Project[] = [
     status: "Live",
     category: 'passion',
     cover: "#2B3A67",
-    links: [{ label: "Open SumSum", url: "https://sumsumapp.lovable.app/" }]
+    links: [{ label: "Open SumSum", url: "https://sumsumapp.lovable.app/" }],
+    stack: ["Lovable", "React", "TypeScript", "Tailwind CSS", "Live exchange-rate API"]
   }
 ];
 
