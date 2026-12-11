@@ -1,8 +1,6 @@
 export const personalInfo = {
   name: "Brenda Armstrong",
   title: "Digital Architect",
-  email: "BrendaBendiksen@gmail.com",
-  phone: "+47 48 21 50 61",
   github: "github.com/BrendaLeeArmstrong",
   linkedin: "linkedin.com/in/BrendaLeeArmstrong",
   tagline: "I turn ideas into digital products that launch and sell: strategy, brand, full-stack code, e-commerce and AI, joined up by one person."

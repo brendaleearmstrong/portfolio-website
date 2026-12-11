@@ -339,7 +339,7 @@ const no: Record<string, string> = {
   'Fixed-scope builds, launches and rebrands, or a monthly retainer.': 'Avgrensede utviklingsoppdrag, lanseringer og nye merkevareprofiler, eller en fast månedlig avtale.',
   'Send a message': 'Send en melding',
   "Thank you. Your message is on its way and I'll reply soon.": 'Takk! Meldingen din er på vei, og jeg svarer snart.',
-  'Something went wrong. Please email me directly at': 'Noe gikk galt. Send meg gjerne en e-post direkte til',
+  'Something went wrong. Please try again in a minute, or reach me on LinkedIn.': 'Noe gikk galt. Prøv igjen om litt, eller ta kontakt på LinkedIn.',
   'Your name': 'Navnet ditt',
   'Email': 'E-post',
   "What's it about?": 'Hva gjelder det?',

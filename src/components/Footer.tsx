@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../i18n';
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin, MessageCircle } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
 
 export default function Footer() {
@@ -20,7 +20,7 @@ export default function Footer() {
           <Link to="/about" className="text-white hover:underline">{tr("About me")}</Link>
         </nav>
         <div className="flex flex-col gap-3 text-[15px]">
-          <a href={`mailto:${personalInfo.email}`} className="inline-flex items-center gap-2 text-white hover:underline"><Mail size={18} aria-hidden="true" />{personalInfo.email}</a>
+          <Link to="/contact" className="inline-flex items-center gap-2 text-white hover:underline"><MessageCircle size={18} aria-hidden="true" />{tr("Send a message")}</Link>
           <a href={`https://${personalInfo.linkedin}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white hover:underline"><Linkedin size={18} aria-hidden="true" />LinkedIn</a>
           <a href={`https://${personalInfo.github}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white hover:underline"><Github size={18} aria-hidden="true" />GitHub</a>
         </div>

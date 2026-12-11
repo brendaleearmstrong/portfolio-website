@@ -1,7 +1,7 @@
 import { useState, FormEvent, ChangeEvent } from 'react';
 import { useLang } from '../i18n';
 import { useSearchParams } from 'react-router-dom';
-import { Github, Linkedin, Mail, Phone } from 'lucide-react';
+import { Github, Linkedin } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
 
 const subjects: Record<string, string> = {
@@ -11,11 +11,13 @@ const subjects: Record<string, string> = {
 };
 
 export default function Contact() {
-  const { tr } = useLang();
+  const { tr, lang } = useLang();
   const [params] = useSearchParams();
   const type = params.get('type') || '';
   const [formData, setFormData] = useState({ name: '', email: '', subject: subjects[type] || '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [startedAt] = useState(() => Date.now());
+  const [website, setWebsite] = useState('');
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
   const handleSubmit = async (e: FormEvent) => {
@@ -23,13 +25,10 @@ export default function Contact() {
     setIsSubmitting(true);
     setSubmitStatus('idle');
     try {
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-contact-email`, {
+      const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: {
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, website, elapsed: Date.now() - startedAt, language: lang }),
       });
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
@@ -76,17 +75,19 @@ export default function Contact() {
             </div>
           </div>
           <ul className="flex flex-col gap-3 text-[17px]">
-            <li><a href={`mailto:${personalInfo.email}`} className="inline-flex items-center gap-3 font-semibold hover:underline"><Mail size={20} aria-hidden="true" />{personalInfo.email}</a></li>
-            <li><a href={`tel:${personalInfo.phone.replace(/\s/g, '')}`} className="inline-flex items-center gap-3 font-semibold hover:underline"><Phone size={20} aria-hidden="true" />{personalInfo.phone}</a></li>
             <li><a href={`https://${personalInfo.linkedin}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 font-semibold hover:underline"><Linkedin size={20} aria-hidden="true" />LinkedIn</a></li>
             <li><a href={`https://${personalInfo.github}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 font-semibold hover:underline"><Github size={20} aria-hidden="true" />GitHub</a></li>
           </ul>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-6 rounded-xl bg-mist p-7 md:p-10">
+        <form onSubmit={handleSubmit} className="relative flex flex-col gap-6 rounded-xl bg-mist p-7 md:p-10">
           <h2 className="text-[30px] font-extrabold tracking-tight">{tr("Send a message")}</h2>
+          <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
+            <label htmlFor="website">Website</label>
+            <input id="website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+          </div>
           {submitStatus === 'success' && <p role="status" className="rounded-md bg-[#E3F4EB] p-4 font-semibold text-[#1B5E3B]">{tr("Thank you. Your message is on its way and I'll reply soon.")}</p>}
-          {submitStatus === 'error' && <p role="alert" className="rounded-md bg-berry-pale p-4 font-semibold text-berry">{tr('Something went wrong. Please email me directly at')} {personalInfo.email}.</p>}
+          {submitStatus === 'error' && <p role="alert" className="rounded-md bg-berry-pale p-4 font-semibold text-berry">{tr('Something went wrong. Please try again in a minute, or reach me on LinkedIn.')}</p>}
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="flex flex-col gap-2"><label htmlFor="name" className="text-[15px] font-semibold">{tr("Your name")}</label><input id="name" name="name" required value={formData.name} onChange={handleChange} className={field} autoComplete="name" /></div>
             <div className="flex flex-col gap-2"><label htmlFor="email" className="text-[15px] font-semibold">{tr("Email")}</label><input id="email" name="email" type="email" required value={formData.email} onChange={handleChange} className={field} autoComplete="email" /></div>
