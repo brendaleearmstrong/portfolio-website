@@ -318,6 +318,32 @@ export const projects: Project[] = [
     cover: "#5B3A6B"
   },
   {
+    id: "littles-and-mamas",
+    title: "Littles & Mamas",
+    summary: "E-commerce development and day-to-day store management",
+    description: "I develop and manage the Littles & Mamas online store: building and improving the storefront, and running the shop day to day, from products and listings to orders and performance.",
+    tags: ["E-commerce development", "Store management", "Merchandising"],
+    year: "2026",
+    role: "E-commerce developer and store manager",
+    disciplines: ['ecom'],
+    status: "Ongoing",
+    category: 'professional',
+    cover: "#B4536B"
+  },
+  {
+    id: "hygge-and-maple",
+    title: "Hygge & Maple",
+    summary: "A new e-commerce brand, coming soon",
+    description: "A new online store I am planning and building from scratch, from brand and catalogue to storefront and launch.",
+    tags: ["E-commerce", "Brand", "Store build"],
+    year: "2027",
+    role: "Founder: brand and e-commerce build",
+    disciplines: ['ecom', 'brand'],
+    status: "Coming soon",
+    category: 'passion',
+    cover: "#7A4B2A"
+  },
+  {
     id: "deckwise",
     title: "DeckWise",
     summary: "AI-Powered Deck Building Hub",
