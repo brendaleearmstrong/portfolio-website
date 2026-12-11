@@ -300,7 +300,8 @@ export const projects: Project[] = [
     disciplines: ['ecom', 'brand'],
     status: "In development",
     category: 'passion',
-    cover: "#C2457A"
+    cover: "#C2457A",
+    image: "/squishopolis.jpg"
   },
   {
     id: "bendiksen-airways",
@@ -315,6 +316,7 @@ export const projects: Project[] = [
     status: "In progress",
     category: 'professional',
     cover: "#1E3A5F",
+    image: "/bendiksen-airways.jpg",
     links: [{ label: "Visit bendiksenairways.com", url: "https://bendiksenairways.com" }]
   },
   {
