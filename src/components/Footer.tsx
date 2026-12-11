@@ -11,10 +11,10 @@ export default function Footer() {
           <p className="max-w-sm text-[15px]">Digital Architect. Full-stack developer, DevOps specialist and marketer, based in Norway and working with teams anywhere.</p>
         </div>
         <nav aria-label="Footer" className="flex flex-col gap-2 text-[15px]">
-          <Link to="/work" className="text-white hover:underline">My Work</Link>
-          <Link to="/services" className="text-white hover:underline">My Services</Link>
-          <Link to="/guides" className="text-white hover:underline">eBooks &amp; Guides</Link>
-          <Link to="/blog" className="text-white hover:underline">Blog</Link>
+          <Link to="/work" className="text-white hover:underline">Work</Link>
+          <Link to="/employers" className="text-white hover:underline">For Employers</Link>
+          <Link to="/clients" className="text-white hover:underline">For Clients</Link>
+          <Link to="/resources" className="text-white hover:underline">Resources</Link>
           <Link to="/about" className="text-white hover:underline">About</Link>
         </nav>
         <div className="flex flex-col gap-3 text-[15px]">

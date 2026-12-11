@@ -7,11 +7,11 @@ export default function Blog() {
   const [lead, ...rest] = articles;
   return (
     <>
-      <section className="bg-ink text-white">
+      <section className="border-b border-slate-line bg-mist">
         <div className="wrap flex flex-col gap-6 pb-16 pt-16 lg:pb-20 lg:pt-20">
-          <p className="kicker text-berry-light">Blog</p>
+          <p className="kicker text-berry">Blog</p>
           <h1 className="h-display max-w-4xl text-[44px] md:text-[72px]">Notes from the build.</h1>
-          <p className="max-w-2xl text-xl text-slate-night">What I'm learning about AI, vibe coding and digital transformation, written for people who have to make it work.</p>
+          <p className="max-w-2xl text-xl text-slate-body">What I'm learning about AI, vibe coding and digital transformation, written for people who have to make it work.</p>
         </div>
       </section>
       <section className="wrap py-20 lg:py-24">

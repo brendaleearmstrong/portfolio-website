@@ -5,6 +5,8 @@ import About from './pages/About';
 import Work from './pages/Work';
 import ProjectDetail from './pages/ProjectDetail';
 import Services from './pages/Services';
+import Employers from './pages/Employers';
+import Resources from './pages/Resources';
 import Guides from './pages/Guides';
 import Blog from './pages/Blog';
 import ArticleDetail from './pages/ArticleDetail';
@@ -24,7 +26,10 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/work" element={<Work />} />
           <Route path="/work/:id" element={<ProjectDetail />} />
-          <Route path="/services" element={<Services />} />
+          <Route path="/employers" element={<Employers />} />
+          <Route path="/clients" element={<Services />} />
+          <Route path="/services" element={<Navigate to="/clients" replace />} />
+          <Route path="/resources" element={<Resources />} />
           <Route path="/guides" element={<Guides />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:id" element={<ArticleDetail />} />
@@ -34,10 +39,10 @@ function App() {
           <Route path="/portfolio/:id" element={<Redirect to="/work" />} />
           <Route path="/articles" element={<Redirect to="/blog" />} />
           <Route path="/articles/:id" element={<Redirect to="/blog" />} />
-          <Route path="/expertise" element={<Navigate to="/services" replace />} />
-          <Route path="/education" element={<Navigate to="/about" replace />} />
-          <Route path="/certifications" element={<Navigate to="/about" replace />} />
-          <Route path="/testimonials" element={<Navigate to="/about" replace />} />
+          <Route path="/expertise" element={<Navigate to="/clients" replace />} />
+          <Route path="/education" element={<Navigate to="/employers" replace />} />
+          <Route path="/certifications" element={<Navigate to="/employers" replace />} />
+          <Route path="/testimonials" element={<Navigate to="/employers" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Layout>

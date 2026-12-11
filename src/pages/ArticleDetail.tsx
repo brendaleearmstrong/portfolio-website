@@ -15,13 +15,13 @@ export default function ArticleDetail() {
   return (
     <>
       <article>
-        <header className="bg-ink text-white">
+        <header className="border-b border-slate-line bg-mist">
           <div className="wrap flex max-w-[900px] flex-col gap-6 pb-16 pt-10">
-            <Link to="/blog" className="inline-flex items-center gap-2 self-start text-[15px] font-semibold text-slate-night hover:text-white"><ArrowLeft size={18} aria-hidden="true" /> All posts</Link>
-            <span className="kicker text-berry-light">{article.category} · {article.readTime}</span>
+            <Link to="/blog" className="inline-flex items-center gap-2 self-start text-[15px] font-semibold text-slate-muted hover:text-ink"><ArrowLeft size={18} aria-hidden="true" /> All posts</Link>
+            <span className="kicker text-berry">{article.category} · {article.readTime}</span>
             <h1 className="text-[38px] font-extrabold leading-[1.05] tracking-tight md:text-[56px]">{article.title}</h1>
-            <p className="text-xl text-slate-night">{article.excerpt}</p>
-            <p className="text-[15px] text-slate-night">By Brenda Armstrong · {fmt(article.date)}</p>
+            <p className="text-xl text-slate-body">{article.excerpt}</p>
+            <p className="text-[15px] text-slate-body">By Brenda Armstrong · {fmt(article.date)}</p>
           </div>
         </header>
         <div className="wrap max-w-[900px]">

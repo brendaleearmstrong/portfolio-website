@@ -1,51 +1,48 @@
-import { useSearchParams } from 'react-router-dom';
-import { projects, disciplines, Discipline } from '../data/portfolio';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { projects, disciplines } from '../data/portfolio';
 import ProjectCard from '../components/ProjectCard';
 import HireCta from '../components/HireCta';
 
 export default function Work() {
-  const [params, setParams] = useSearchParams();
-  const raw = params.get('filter');
-  const active = (disciplines.some((d) => d.id === raw) ? raw : 'all') as Discipline | 'all';
-  const list = active === 'all' ? projects : projects.filter((p) => p.disciplines.includes(active));
-  const current = disciplines.find((d) => d.id === active);
-
-  const tabs: { id: Discipline | 'all'; label: string }[] = [{ id: 'all', label: 'All work' }, ...disciplines.filter((d) => projects.some((p) => p.disciplines.includes(d.id))).map((d) => ({ id: d.id, label: d.short }))];
+  const sections = disciplines
+    .map((d) => ({ ...d, items: projects.filter((p) => p.disciplines[0] === d.id) }))
+    .filter((d) => d.items.length > 0);
 
   return (
     <>
-      <section className="bg-ink text-white">
-        <div className="wrap flex flex-col gap-6 pb-16 pt-16 lg:pb-20 lg:pt-20">
-          <p className="kicker text-berry-light">My Work</p>
-          <h1 className="h-display max-w-4xl text-[44px] md:text-[72px]">Products I've built, brands I've shaped, projects I've led.</h1>
-          <p className="max-w-2xl text-xl text-slate-night">My own products and client builds, sorted by what I do. More are on the way.</p>
+      <section className="border-b border-slate-line bg-mist">
+        <div className="wrap flex flex-col gap-6 pb-14 pt-16 lg:pt-20">
+          <p className="kicker text-berry">Work</p>
+          <h1 className="h-display max-w-4xl text-[44px] [text-wrap:balance] md:text-[68px]">Products I've built, brands I've shaped, stores I run.</h1>
+          <p className="max-w-2xl text-xl text-slate-body">Grouped by what I do. Many projects use more than one skill, so each one is filed under the work it shows best.</p>
+          <nav aria-label="Jump to a discipline" className="mt-4 flex flex-wrap gap-2">
+            {sections.map((d) => (
+              <a key={d.id} href={`#${d.id}`} className="min-h-[44px] rounded-full border-[1.5px] border-[#C9C6D0] bg-white px-5 py-2.5 text-[15px] font-semibold text-ink no-underline hover:border-ink">
+                {d.short} <span className="text-slate-soft">{d.items.length}</span>
+              </a>
+            ))}
+          </nav>
         </div>
       </section>
 
-      <section className="wrap pb-28 pt-12">
-        <div role="group" aria-label="Filter projects by discipline" className="mb-4 flex flex-wrap gap-2">
-          {tabs.map((t) => {
-            const on = t.id === active;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                aria-pressed={on}
-                onClick={() => setParams(t.id === 'all' ? {} : { filter: t.id }, { replace: true })}
-                className={`min-h-[44px] rounded-full border-[1.5px] px-5 text-[15px] font-semibold transition-colors ${on ? 'border-ink bg-ink text-white' : 'border-[#C9C6D0] bg-white text-ink hover:border-ink'}`}
-              >
-                {t.label}
-              </button>
-            );
-          })}
-        </div>
-        <p className="mb-12 min-h-[28px] text-slate-muted" aria-live="polite">
-          {current ? `${current.label}: ${current.description}` : `${list.length} projects`}
-        </p>
-        <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((p) => <ProjectCard key={p.id} project={p} />)}
-        </div>
-      </section>
+      {sections.map((d, i) => (
+        <section key={d.id} id={d.id} className="wrap scroll-mt-24 py-20">
+          <div className="mb-12 grid gap-6 border-t-2 border-ink pt-8 lg:grid-cols-[1fr_1.2fr]">
+            <div className="flex flex-col gap-2">
+              <span className="font-extrabold text-berry">{String(i + 1).padStart(2, '0')}</span>
+              <h2 className="text-[36px] font-extrabold leading-none tracking-tight md:text-[48px]">{d.label}</h2>
+            </div>
+            <div className="flex flex-col gap-4 lg:pt-8">
+              <p className="text-lg text-slate-body">{d.description}</p>
+              <Link to={`/clients#${d.id}`} className="inline-flex items-center gap-2 self-start font-bold">Hire me for this <ArrowRight size={18} aria-hidden="true" /></Link>
+            </div>
+          </div>
+          <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {d.items.map((p) => <ProjectCard key={p.id} project={p} />)}
+          </div>
+        </section>
+      ))}
       <HireCta />
     </>
   );

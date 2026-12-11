@@ -11,11 +11,11 @@ const guides = [
 export default function Guides() {
   return (
     <>
-      <section className="bg-ink text-white">
+      <section className="border-b border-slate-line bg-mist">
         <div className="wrap flex flex-col gap-6 pb-16 pt-16 lg:pb-20 lg:pt-20">
-          <p className="kicker text-berry-light">eBooks &amp; Guides</p>
+          <p className="kicker text-berry">eBooks &amp; Guides</p>
           <h1 className="h-display max-w-4xl text-[44px] md:text-[72px]">Playbooks from the work I actually do.</h1>
-          <p className="max-w-2xl text-xl text-slate-night">Practical, plain-language guides on AI, building products and digital growth. Free to download.</p>
+          <p className="max-w-2xl text-xl text-slate-body">Practical, plain-language guides on AI, building products and digital growth. Free to download.</p>
         </div>
       </section>
       <section className="wrap py-20 lg:py-24">

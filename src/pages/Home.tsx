@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { projects, disciplines, articles, publicTestimonials } from '../data/portfolio';
-import ProjectCard, { ProjectCover } from '../components/ProjectCard';
+import { ProjectCover } from '../components/ProjectCard';
 import HireCta from '../components/HireCta';
 
 const proof = [
@@ -15,35 +15,56 @@ const industries = ['Tourism & attractions', 'Mining & natural resources', 'Seni
 
 export default function Home() {
   const featured = projects.find((p) => p.id === 'foodchemy')!;
-  const selected = ['ai-subject-matter-experts', 'squishopolis', 'bendiksen-airways', 'deckwise', 'misight-platform', 'roost']
-    .map((id) => projects.find((p) => p.id === id)!)
-    .filter(Boolean);
+  const byDiscipline = disciplines
+    .map((d) => ({ ...d, items: projects.filter((p) => p.disciplines[0] === d.id) }))
+    .filter((d) => d.items.length > 0);
 
   return (
     <>
-      <section className="overflow-hidden bg-ink text-white">
-        <div className="wrap grid items-center gap-14 py-16 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:py-24">
-          <div className="flex min-w-0 flex-col gap-7">
-            <p className="kicker text-berry-light">Digital Architect</p>
-            <h1 className="h-display text-[44px] [text-wrap:balance] sm:text-[60px] lg:text-[68px] xl:text-[76px]">
-              I turn ideas into digital products that <em className="font-medium italic text-berry-light">launch</em> and <em className="font-medium italic text-berry-light">sell.</em>
+      <section className="relative overflow-hidden bg-[#DCDCDA]">
+        <img
+          src="/brenda-professional.png"
+          alt="Brenda Armstrong"
+          width="763"
+          height="1155"
+          className="pointer-events-none absolute bottom-0 right-[max(0px,calc((100vw-1280px)/2))] hidden h-[108%] w-auto max-w-none object-cover lg:block"
+          style={{ maskImage: 'linear-gradient(to right, transparent 0%, #000 22%, #000 82%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 22%, #000 82%, transparent 100%)' }}
+        />
+        <div className="wrap relative grid lg:grid-cols-[1.15fr_1fr]">
+          <div className="flex min-w-0 flex-col gap-7 py-16 lg:py-28">
+            <p className="kicker text-berry">Digital Architect</p>
+            <h1 className="h-display text-[44px] [text-wrap:balance] sm:text-[60px] lg:text-[68px] xl:text-[80px]">
+              I turn ideas into digital products that <em className="font-medium italic text-berry">launch</em> and <em className="font-medium italic text-berry">sell.</em>
             </h1>
-            <p className="max-w-xl text-xl leading-relaxed text-slate-night">
+            <p className="max-w-xl text-xl leading-relaxed text-slate-body">
               Strategy, brand, full-stack code, e-commerce and AI, joined up by one person. Full-stack developer, DevOps specialist and marketer with 20+ years in digital.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link to="/contact?type=role" className="btn-berry">Hire me!</Link>
-              <Link to="/contact?type=project" className="btn-ghost-light">Start a project</Link>
+              <Link to="/employers" className="btn-berry">Hire me!</Link>
+              <Link to="/contact?type=project" className="btn-ghost">Start a project</Link>
             </div>
-            <p className="flex items-center gap-2.5 text-[15px] text-slate-night">
-              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#4CC38A]" />
+            <p className="flex items-center gap-2.5 text-[15px] text-slate-body">
+              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#2F9D6A]" />
               Open to full-time roles and projects · Remote or Norway
             </p>
           </div>
-          <div className="relative mx-auto w-full max-w-[340px] lg:mr-0 lg:max-w-[400px]">
-            <div aria-hidden="true" className="absolute inset-0 translate-x-5 translate-y-5 rounded-t-full rounded-bl-2xl rounded-br-2xl bg-berry" />
-            <img src="/brenda-professional.png" alt="Brenda Armstrong" width="763" height="1155" className="relative block aspect-[4/5] w-full rounded-t-full rounded-bl-2xl rounded-br-2xl object-cover object-[50%_14%]" />
-          </div>
+        </div>
+        <img src="/brenda-professional.png" alt="" aria-hidden="true" className="mx-auto block w-full max-w-[420px] lg:hidden" />
+      </section>
+
+      <section aria-label="Choose your path" className="bg-ink text-white">
+        <div className="wrap grid md:grid-cols-3">
+          {[
+            { to: '/employers', k: 'Hiring?', t: 'For Employers', d: 'Roles I fit, results, experience and recommendations.' },
+            { to: '/clients', k: 'Need something built?', t: 'For Clients', d: 'Six services, and project or retainer options.' },
+            { to: '/work', k: 'Want to see the work?', t: "What I've built", d: 'Products, brands and online stores, by discipline.' },
+          ].map((p, i) => (
+            <Link key={p.to} to={p.to} className={`group flex flex-col gap-2 py-10 text-white no-underline md:px-8 ${i === 0 ? 'md:pl-0' : 'border-t border-slate-rule md:border-l md:border-t-0'}`}>
+              <span className="kicker text-berry-light">{p.k}</span>
+              <span className="flex items-center gap-3 text-[28px] font-extrabold tracking-tight group-hover:underline">{p.t}<ArrowRight size={24} aria-hidden="true" /></span>
+              <span className="text-slate-night">{p.d}</span>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -61,8 +82,8 @@ export default function Home() {
       <section className="wrap pt-24 lg:pt-28">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col gap-3.5">
-            <p className="kicker text-berry">My Work</p>
-            <h2 className="h-section">Products I've built and led</h2>
+            <p className="kicker text-berry">Work</p>
+            <h2 className="h-section">Work, by discipline</h2>
           </div>
           <Link to="/work" className="inline-flex items-center gap-2 font-bold">See all work <ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
@@ -82,8 +103,18 @@ export default function Home() {
           </div>
         </Link>
 
-        <div className="mt-16 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {selected.map((p) => <ProjectCard key={p.id} project={p} />)}
+        <div className="mt-16 border-t-2 border-ink">
+          {byDiscipline.map((d) => (
+            <div key={d.id} className="grid items-baseline gap-x-10 gap-y-3 border-b border-slate-line py-7 md:grid-cols-[1fr_2fr_auto]">
+              <Link to={`/work#${d.id}`} className="text-2xl font-extrabold tracking-tight text-ink no-underline hover:underline">{d.label}</Link>
+              <ul className="flex flex-wrap gap-2">
+                {d.items.map((p) => (
+                  <li key={p.id}><Link to={`/work/${p.id}`} className="inline-flex min-h-[40px] items-center rounded-full border border-[#C9C6D0] px-4 text-[15px] font-semibold text-ink no-underline hover:border-ink">{p.title}</Link></li>
+                ))}
+              </ul>
+              <Link to={`/work#${d.id}`} className="inline-flex items-center gap-1.5 text-sm font-bold">View <ArrowRight size={16} aria-hidden="true" /></Link>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -91,21 +122,21 @@ export default function Home() {
         <div className="wrap">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
             <div className="flex flex-col gap-3.5">
-              <p className="kicker text-berry">My Services</p>
+              <p className="kicker text-berry">For Clients</p>
               <h2 className="h-section">What I can do for you</h2>
             </div>
             <p className="max-w-md text-slate-muted">Hire me full-time, or bring me in for a project or a retainer.</p>
           </div>
           <div className="border-t-2 border-ink">
             {disciplines.map((d, i) => (
-              <Link key={d.id} to={projects.some((p) => p.disciplines.includes(d.id)) ? `/work?filter=${d.id}` : `/services#${d.id}`} className="group grid items-baseline gap-x-10 gap-y-2 border-b border-slate-line py-7 text-ink no-underline md:grid-cols-[1.1fr_1.4fr_auto]">
+              <Link key={d.id} to={projects.some((p) => p.disciplines.includes(d.id)) ? `/work?filter=${d.id}` : `/clients#${d.id}`} className="group grid items-baseline gap-x-10 gap-y-2 border-b border-slate-line py-7 text-ink no-underline md:grid-cols-[1.1fr_1.4fr_auto]">
                 <span className="text-2xl font-extrabold tracking-tight md:text-[26px]"><span className="text-berry">{String(i + 1).padStart(2, '0')} </span>{d.label}</span>
                 <span className="text-slate-body">{d.description}</span>
                 <span className="inline-flex items-center gap-1.5 text-sm font-bold group-hover:underline">{projects.some((p) => p.disciplines.includes(d.id)) ? 'See the work' : 'Ask me about it'} <ArrowRight size={16} aria-hidden="true" /></span>
               </Link>
             ))}
           </div>
-          <div className="mt-10"><Link to="/services" className="btn-ghost">How I work with teams</Link></div>
+          <div className="mt-10"><Link to="/clients" className="btn-ghost">Services and ways to work</Link></div>
         </div>
       </section>
 
@@ -122,7 +153,7 @@ export default function Home() {
             </figure>
           ))}
         </div>
-        <Link to="/about#testimonials" className="mt-10 inline-flex items-center gap-2 font-bold">Read all recommendations <ArrowRight size={18} aria-hidden="true" /></Link>
+        <Link to="/employers#recommendations" className="mt-10 inline-flex items-center gap-2 font-bold">Read all recommendations <ArrowRight size={18} aria-hidden="true" /></Link>
       </section>
 
       <section className="border-t border-slate-line">

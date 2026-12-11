@@ -21,11 +21,11 @@ const ways = [
 export default function Services() {
   return (
     <>
-      <section className="bg-ink text-white">
+      <section className="border-b border-slate-line bg-mist">
         <div className="wrap flex flex-col gap-6 pb-16 pt-16 lg:pb-20 lg:pt-20">
-          <p className="kicker text-berry-light">My Services</p>
+          <p className="kicker text-berry">For Clients</p>
           <h1 className="h-display max-w-4xl text-[44px] md:text-[72px]">Six disciplines. One person who joins them up.</h1>
-          <p className="max-w-2xl text-xl text-slate-night">Most projects stall where strategy hands over to design, or design hands over to code. I do all of it, so nothing gets lost in between.</p>
+          <p className="max-w-2xl text-xl text-slate-body">Most projects stall where strategy hands over to design, or design hands over to code. I do all of it, so nothing gets lost in between.</p>
         </div>
       </section>
 

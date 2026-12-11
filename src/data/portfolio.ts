@@ -271,7 +271,7 @@ export const projects: Project[] = [
     tags: ["Supabase", "Netlify", "Conversational AI", "SEO", "Recruitment"],
     year: "2026",
     role: "Founder: strategy, brand, content and development",
-    disciplines: ['web', 'ai', 'brand'],
+    disciplines: ['ai', 'web', 'brand'],
     status: "In development",
     category: 'passion',
     cover: "#0F5B5B"

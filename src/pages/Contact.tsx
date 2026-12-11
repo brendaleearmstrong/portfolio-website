@@ -51,11 +51,11 @@ export default function Contact() {
 
   return (
     <>
-      <section className="bg-ink text-white">
+      <section className="border-b border-slate-line bg-mist">
         <div className="wrap flex flex-col gap-6 pb-16 pt-16 lg:pb-20 lg:pt-20">
-          <p className="kicker text-berry-light">Contact</p>
+          <p className="kicker text-berry">Contact</p>
           <h1 className="h-display max-w-4xl text-[44px] md:text-[72px]">Hiring, or have a project? Let's talk.</h1>
-          <p className="max-w-2xl text-xl text-slate-night">I reply within one working day. Tell me about the role or the project and I'll come back with how I can help.</p>
+          <p className="max-w-2xl text-xl text-slate-body">I reply within one working day. Tell me about the role or the project and I'll come back with how I can help.</p>
         </div>
       </section>
 

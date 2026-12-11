@@ -3,10 +3,10 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
 const nav = [
-  { to: '/work', label: 'My Work' },
-  { to: '/services', label: 'My Services' },
-  { to: '/guides', label: 'eBooks & Guides' },
-  { to: '/blog', label: 'Blog' },
+  { to: '/work', label: 'Work' },
+  { to: '/employers', label: 'For Employers' },
+  { to: '/clients', label: 'For Clients' },
+  { to: '/resources', label: 'Resources' },
   { to: '/about', label: 'About' },
 ];
 
@@ -16,18 +16,18 @@ export default function Header() {
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 bg-ink text-white">
-      <div className="wrap flex items-center justify-between gap-6 py-5">
+    <header className="sticky top-0 z-50 border-b border-slate-rule bg-ink text-white">
+      <div className="wrap flex items-center justify-between gap-6 py-4">
         <Link to="/" className="text-xl font-extrabold tracking-tight text-white">
           Brenda Armstrong<span className="text-berry-light">.</span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-7 text-[15px] font-medium lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-8 text-[15px] font-medium lg:flex">
           {nav.map((n) => (
-            <NavLink key={n.to} to={n.to} className={({ isActive }) => `py-2 text-white/90 hover:text-white ${isActive ? 'text-white underline decoration-berry-light decoration-2 underline-offset-8' : ''}`}>
+            <NavLink key={n.to} to={n.to} className={({ isActive }) => `py-2 hover:text-white ${isActive ? 'text-white underline decoration-berry-light decoration-2 underline-offset-8' : 'text-white/85'}`}>
               {n.label}
             </NavLink>
           ))}
-          <Link to="/contact" className="btn-white min-h-[44px] px-5">Hire me!</Link>
+          <Link to="/contact" className="btn-berry min-h-[44px] px-5">Get in touch</Link>
         </nav>
         <button type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-md lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <X size={24} /> : <Menu size={24} />}
@@ -39,7 +39,7 @@ export default function Header() {
             {nav.map((n) => (
               <NavLink key={n.to} to={n.to} className="py-3 text-lg font-semibold text-white">{n.label}</NavLink>
             ))}
-            <Link to="/contact" className="btn-white mt-4">Hire me!</Link>
+            <Link to="/contact" className="btn-berry mt-4">Get in touch</Link>
           </div>
         </nav>
       )}

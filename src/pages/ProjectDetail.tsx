@@ -16,12 +16,12 @@ export default function ProjectDetail() {
 
   return (
     <>
-      <section className="bg-ink text-white">
+      <section className="border-b border-slate-line bg-mist">
         <div className="wrap flex flex-col gap-6 pb-14 pt-10">
-          <Link to="/work" className="inline-flex items-center gap-2 self-start text-[15px] font-semibold text-slate-night hover:text-white"><ArrowLeft size={18} aria-hidden="true" /> All work</Link>
-          <p className="kicker text-berry-light">{disciplineLabels(project)}</p>
+          <Link to="/work" className="inline-flex items-center gap-2 self-start text-[15px] font-semibold text-slate-muted hover:text-ink"><ArrowLeft size={18} aria-hidden="true" /> All work</Link>
+          <p className="kicker text-berry">{disciplineLabels(project)}</p>
           <h1 className="h-display max-w-4xl text-[44px] md:text-[76px]">{project.title}</h1>
-          <p className="max-w-3xl text-xl text-slate-night">{project.summary}</p>
+          <p className="max-w-3xl text-xl text-slate-body">{project.summary}</p>
         </div>
       </section>
 
