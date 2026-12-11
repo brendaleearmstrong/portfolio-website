@@ -1,14 +1,18 @@
-import { useState, FormEvent } from 'react';
+import { useState, FormEvent, ChangeEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { Github, Linkedin, Mail, Phone } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
-import { Github, Linkedin } from 'lucide-react';
+
+const subjects: Record<string, string> = {
+  role: 'Full-time role',
+  project: 'New project',
+  guides: 'eBooks & Guides',
+};
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
+  const [params] = useSearchParams();
+  const type = params.get('type') || '';
+  const [formData, setFormData] = useState({ name: '', email: '', subject: subjects[type] || '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
@@ -16,206 +20,90 @@ export default function Contact() {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus('idle');
-
     try {
-      const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-contact-email`;
-      console.log('Submitting to:', url);
-      console.log('Form data:', formData);
-
-      const response = await fetch(url, {
+      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-contact-email`, {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(formData),
       });
-
-      console.log('Response status:', response.status);
-
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
-        console.error('Error response:', errorData);
         throw new Error(errorData.error || 'Failed to send message');
       }
-
-      const result = await response.json();
-      console.log('Success:', result);
-
       setSubmitStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '' });
-      setTimeout(() => setSubmitStatus('idle'), 5000);
     } catch (error) {
       console.error('Error sending message:', error);
       setSubmitStatus('error');
-      setTimeout(() => setSubmitStatus('idle'), 5000);
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value
-    }));
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
+  const field = 'w-full rounded-md border-[1.5px] border-[#C9C6D0] bg-white px-4 py-3.5 text-base text-ink placeholder:text-slate-soft focus:border-ink focus:outline-none';
+
   return (
-    <div className="bg-white pt-20">
-      <section className="py-32 px-8 lg:px-16">
-        <div className="max-w-[1400px] mx-auto text-center">
-          <div className="text-sm font-medium text-black/40 mb-6 tracking-wider uppercase">Contact</div>
-          <h1 className="font-display text-6xl lg:text-7xl font-bold mb-8">
-            Let's Connect
-          </h1>
-          <p className="text-xl text-black/60 max-w-2xl mx-auto leading-relaxed">
-            Whether you have a project in mind or simply want to discuss possibilities,
-            I'd love to hear from you.
-          </p>
+    <>
+      <section className="bg-ink text-white">
+        <div className="wrap flex flex-col gap-6 pb-16 pt-16 lg:pb-20 lg:pt-20">
+          <p className="kicker text-berry-light">Contact</p>
+          <h1 className="h-display max-w-4xl text-[44px] md:text-[72px]">Hiring, or have a project? Let's talk.</h1>
+          <p className="max-w-2xl text-xl text-slate-night">I reply within one working day. Tell me about the role or the project and I'll come back with how I can help.</p>
         </div>
       </section>
 
-      <section className="py-20 px-8 lg:px-16 border-t border-black/10">
-        <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
-          <div>
-            <h2 className="font-display text-4xl font-bold mb-12">
-              Get in Touch
-            </h2>
-
-            <p className="text-black/60 leading-relaxed mb-12">
-              I'd love to hear about your project or opportunity. Fill out the form and I'll get back to you within 24-48 hours.
-            </p>
-
-            <div>
-              <div className="text-xs font-medium text-black/40 mb-6 uppercase tracking-wider">Connect</div>
-              <div className="flex gap-4">
-                <a
-                  href={`https://${personalInfo.linkedin}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-14 h-14 border-2 border-black/10 flex items-center justify-center hover:border-black/30 transition-colors group"
-                >
-                  <Linkedin size={22} className="text-black/60 group-hover:text-black transition-colors" />
-                </a>
-                <a
-                  href={`https://${personalInfo.github}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-14 h-14 border-2 border-black/10 flex items-center justify-center hover:border-black/30 transition-colors group"
-                >
-                  <Github size={22} className="text-black/60 group-hover:text-black transition-colors" />
-                </a>
-              </div>
+      <section className="wrap grid gap-16 py-20 lg:grid-cols-[1fr_1.4fr] lg:py-24">
+        <div className="flex flex-col gap-8">
+          <div className="grid gap-4">
+            <div className="rounded-xl bg-ink p-7 text-white">
+              <p className="kicker text-berry-light">Full-time</p>
+              <p className="mt-2 text-2xl font-extrabold tracking-tight">Hire me onto your team</p>
+              <p className="mt-2 text-slate-night">Product, digital, e-commerce and AI roles. Remote or Norway.</p>
+            </div>
+            <div className="rounded-xl border-[1.5px] border-ink p-7">
+              <p className="kicker text-berry">Projects</p>
+              <p className="mt-2 text-2xl font-extrabold tracking-tight">Bring me in for a project</p>
+              <p className="mt-2 text-slate-body">Fixed-scope builds, launches and rebrands, or a monthly retainer.</p>
             </div>
           </div>
+          <ul className="flex flex-col gap-3 text-[17px]">
+            <li><a href={`mailto:${personalInfo.email}`} className="inline-flex items-center gap-3 font-semibold hover:underline"><Mail size={20} aria-hidden="true" />{personalInfo.email}</a></li>
+            <li><a href={`tel:${personalInfo.phone.replace(/\s/g, '')}`} className="inline-flex items-center gap-3 font-semibold hover:underline"><Phone size={20} aria-hidden="true" />{personalInfo.phone}</a></li>
+            <li><a href={`https://${personalInfo.linkedin}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 font-semibold hover:underline"><Linkedin size={20} aria-hidden="true" />LinkedIn</a></li>
+            <li><a href={`https://${personalInfo.github}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 font-semibold hover:underline"><Github size={20} aria-hidden="true" />GitHub</a></li>
+          </ul>
+        </div>
 
-          <div>
-            <h2 className="font-display text-4xl font-bold mb-12">
-              Send a Message
-            </h2>
-
-            {submitStatus === 'success' && (
-              <div className="mb-8 p-6 border border-black/20 bg-black/5">
-                <p className="text-black/70">
-                  Thank you for your message. I'll be in touch soon.
-                </p>
-              </div>
-            )}
-
-            {submitStatus === 'error' && (
-              <div className="mb-8 p-6 border border-red-600/20 bg-red-600/5">
-                <p className="text-red-600/70">
-                  There was an error sending your message. Please try again.
-                </p>
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-8">
-              <div>
-                <label htmlFor="name" className="block text-xs font-medium text-black/50 mb-3 uppercase tracking-wider">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-0 py-4 border-b-2 border-black/10 focus:border-black outline-none transition-colors bg-transparent"
-                  placeholder="Your name"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="email" className="block text-xs font-medium text-black/50 mb-3 uppercase tracking-wider">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-0 py-4 border-b-2 border-black/10 focus:border-black outline-none transition-colors bg-transparent"
-                  placeholder="your.email@example.com"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="subject" className="block text-xs font-medium text-black/50 mb-3 uppercase tracking-wider">
-                  Subject
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-0 py-4 border-b-2 border-black/10 focus:border-black outline-none transition-colors bg-transparent"
-                  placeholder="What's this about?"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-xs font-medium text-black/50 mb-3 uppercase tracking-wider">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={6}
-                  className="w-full px-0 py-4 border-b-2 border-black/10 focus:border-black outline-none transition-colors resize-none bg-transparent"
-                  placeholder="Tell me about your project..."
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full py-5 bg-black text-white text-sm font-medium uppercase tracking-wider hover:bg-black/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSubmitting ? 'Sending...' : 'Send Message'}
-              </button>
-            </form>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-6 rounded-xl bg-mist p-7 md:p-10">
+          <h2 className="text-[30px] font-extrabold tracking-tight">Send a message</h2>
+          {submitStatus === 'success' && <p role="status" className="rounded-md bg-[#E3F4EB] p-4 font-semibold text-[#1B5E3B]">Thank you. Your message is on its way and I'll reply soon.</p>}
+          {submitStatus === 'error' && <p role="alert" className="rounded-md bg-berry-pale p-4 font-semibold text-berry">Something went wrong. Please email me directly at {personalInfo.email}.</p>}
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div className="flex flex-col gap-2"><label htmlFor="name" className="text-[15px] font-semibold">Your name</label><input id="name" name="name" required value={formData.name} onChange={handleChange} className={field} autoComplete="name" /></div>
+            <div className="flex flex-col gap-2"><label htmlFor="email" className="text-[15px] font-semibold">Email</label><input id="email" name="email" type="email" required value={formData.email} onChange={handleChange} className={field} autoComplete="email" /></div>
           </div>
-        </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="subject" className="text-[15px] font-semibold">What's it about?</label>
+            <select id="subject" name="subject" required value={formData.subject} onChange={handleChange} className={field}>
+              <option value="" disabled>Choose one</option>
+              <option>Full-time role</option>
+              <option>New project</option>
+              <option>Retainer</option>
+              <option>eBooks &amp; Guides</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div className="flex flex-col gap-2"><label htmlFor="message" className="text-[15px] font-semibold">Message</label><textarea id="message" name="message" required rows={7} value={formData.message} onChange={handleChange} className={field} placeholder="Tell me about the role or the project" /></div>
+          <button type="submit" disabled={isSubmitting} className="btn-berry self-start disabled:opacity-60">{isSubmitting ? 'Sending…' : 'Send message'}</button>
+        </form>
       </section>
-
-      <section className="py-32 px-8 lg:px-16 bg-black/5">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-lg text-black/60 leading-relaxed">
-            I typically respond to inquiries within 24-48 hours.
-            Looking forward to connecting with you.
-          </p>
-        </div>
-      </section>
-    </div>
+    </>
   );
 }

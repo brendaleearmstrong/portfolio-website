@@ -1,11 +1,11 @@
 export const personalInfo = {
   name: "Brenda Armstrong",
-  title: "Full Stack Marketing Technologist",
+  title: "Digital Architect",
   email: "BrendaBendiksen@gmail.com",
   phone: "+47 48 21 50 61",
   github: "github.com/BrendaLeeArmstrong",
   linkedin: "linkedin.com/in/BrendaLeeArmstrong",
-  tagline: "Bridging marketing strategy and modern software development to create digital experiences where business vision meets technical execution."
+  tagline: "I turn ideas into digital products that launch and sell: strategy, brand, full-stack code, e-commerce and AI, joined up by one person."
 };
 
 export interface Service {
@@ -215,15 +215,30 @@ export const experience: Experience[] = [
   }
 ];
 
+export type Discipline = 'ai' | 'brand' | 'web' | 'ecom' | 'product' | 'project';
+
+export const disciplines: { id: Discipline; label: string; short: string; description: string; forWho: string }[] = [
+  { id: 'ai', label: 'Applied AI', short: 'Applied AI', description: 'AI model training and evaluation, AI assistants and chatbots, and automated workflows that save your team hours.', forWho: 'For teams adopting AI, and AI companies training models' },
+  { id: 'brand', label: 'Brand & Creative Design', short: 'Brand & Creative', description: 'Naming, identity, brand guidelines, video and campaign creative that hold together on every channel.', forWho: 'For new products, start-ups and rebrands' },
+  { id: 'web', label: 'Web Design & Development', short: 'Web Design & Dev', description: 'Full-stack web apps designed, coded and deployed, with DevOps pipelines that keep releases fast and reliable.', forWho: 'For companies that need it built properly' },
+  { id: 'ecom', label: 'E-Commerce Development & Management', short: 'E-Commerce', description: 'Shopify, WordPress and Squarespace stores built, launched and run, from catalogue and channel partners to checkout.', forWho: 'For brands and destinations selling online' },
+  { id: 'product', label: 'Product Management', short: 'Product', description: 'Discovery, roadmaps, pricing and launch: turning an idea into a product people pay for.', forWho: 'For founders and product teams' },
+  { id: 'project', label: 'Project Management', short: 'Projects', description: 'Briefing and directing agencies, managing budgets and stakeholders, and delivering digital projects on time.', forWho: 'For corporate and multi-agency projects' },
+];
+
 export interface Project {
   id: string;
   title: string;
   summary: string;
   description: string;
-  image: string;
+  image?: string;
   tags: string[];
   year: string;
   client?: string;
+  role?: string;
+  disciplines: Discipline[];
+  status?: string;
+  results?: string[];
   links?: {
     label: string;
     url: string;
@@ -231,9 +246,23 @@ export interface Project {
   partners?: string[];
   videoUrl?: string;
   category: 'professional' | 'student' | 'passion';
+  cover?: string;
 }
 
 export const projects: Project[] = [
+  {
+    id: "foodchemy",
+    title: "Foodchemy",
+    summary: "Tick what's in your fridge, get a recipe back",
+    description: "A food-laboratory app I own end to end: product strategy, brand, UX and the full-stack build. Users tick the ingredients they have and Foodchemy turns them into recipes, with leftovers, reverse formulation and wine pairing built in. It is designed for the App Store and Google Play, with a free tier and paid extras, email and Google sign-in, and an in-app helper built on the app's own engine. Foodchemy Kids, a bilingual English/Norwegian spin-off for ages 8 to 14, grew out of it.",
+    tags: ["PERN stack", "Supabase", "Netlify", "Freemium", "Product strategy", "Brand"],
+    year: "2026",
+    role: "Founder and product lead: product, brand, design and development",
+    disciplines: ['product', 'web', 'brand'],
+    status: "In development",
+    category: 'passion',
+    cover: "#8C1D40"
+  },
   {
     id: "tacora-resources",
     title: "Tacora Resources Inc.",
@@ -243,6 +272,10 @@ export const projects: Project[] = [
     tags: ["Communications", "Branding", "Web Design", "Videography", "Digital Strategy", "Sustainability"],
     year: "2021-2022",
     client: "Tacora Resources Inc.",
+    role: "Principal Advisor, Brand & Communications",
+    disciplines: ['project', 'brand', 'web'],
+    status: "Live",
+    results: ["$3.8M annual budget managed", "15% budget efficiency gain", "60% better transparency metrics", "45% better retention and wellness reporting"],
     category: 'professional',
     links: [
       {
@@ -264,6 +297,10 @@ export const projects: Project[] = [
     tags: ["Project Management", "Digital Publishing", "Podcast Production", "Community Engagement", "Marketing Strategy"],
     year: "2020",
     client: "Labrador West Chamber of Commerce",
+    role: "Project Manager (contract)",
+    disciplines: ['project', 'brand'],
+    status: "Delivered",
+    results: ["Launched the Connections eMagazine", "Launched the Morning Brew podcast", "ACOA-funded programme"],
     category: 'professional',
     links: [
       {
@@ -287,6 +324,9 @@ export const projects: Project[] = [
     image: "/screenshot_2025-12-09_at_12.56.58_pm.png",
     tags: ["Java Spring Boot", "React", "AWS", "RESTful APIs", "Data Visualization", "AI Integration", "Analytics Dashboards"],
     year: "2024",
+    role: "Full-stack developer and DevOps (capstone)",
+    disciplines: ['web', 'ai'],
+    status: "Capstone",
     category: 'student',
     videoUrl: "https://www.youtube.com/embed/4G3xAzIlDUU?rel=0&modestbranding=1",
     links: [
@@ -312,6 +352,9 @@ export const projects: Project[] = [
     image: "/screenshot_2025-12-09_at_1.03.19_pm.png",
     tags: ["Full-Stack", "React", "Database Design", "UX/UI", "RESTful API"],
     year: "2024",
+    role: "Full-stack developer",
+    disciplines: ['web'],
+    status: "Final sprint",
     category: 'student',
     videoUrl: "https://www.youtube.com/embed/OXvQR9wknqc?rel=0&modestbranding=1",
     links: [
@@ -333,6 +376,9 @@ export const projects: Project[] = [
     image: "/nordicform.png",
     tags: ["AI", "React", "Vibe Coding", "Sports Tech", "Claude"],
     year: "2025-Present",
+    role: "Founder, product and AI-assisted development",
+    disciplines: ['ai', 'product', 'web'],
+    status: "In development",
     category: 'passion',
     links: [
       {
@@ -349,6 +395,9 @@ export const projects: Project[] = [
     image: "/deckwise.png",
     tags: ["AI", "Vibe Coding", "React", "Claude", "Bolt", "Lovable", "Supabase"],
     year: "2025-Present",
+    role: "Product and AI-assisted development",
+    disciplines: ['ai', 'product', 'web'],
+    status: "In development",
     category: 'passion',
     links: [
       {
@@ -356,6 +405,129 @@ export const projects: Project[] = [
         url: "https://deckwise.bolt.host/"
       }
     ]
+  },
+  {
+    id: "niagara-parks",
+    title: "Niagara Parks Commission",
+    summary: "E-commerce for Ontario's premier tourism destination",
+    description: "As eCommerce Manager for seven years, I ran the online sales platform and revenue strategy for one of Canada's best-known attractions. I led digital transformation work, ran campaigns that drove tourism and visitor engagement, and coordinated cross-functional teams to deliver joined-up digital experiences. With Expedia, we grew the Niagara Parks business significantly through digital and onsite campaigns.",
+    tags: ["E-commerce", "Online revenue", "Channel partners", "Digital marketing", "Team leadership"],
+    year: "2007-2014",
+    client: "Niagara Parks Commission",
+    role: "eCommerce Manager",
+    disciplines: ['ecom', 'project'],
+    status: "Delivered",
+    results: ["Ran e-commerce for a major tourist attraction", "Grew the business on Expedia through digital campaigns", "Led a digital media team"],
+    category: 'professional',
+    cover: "#0D1430"
+  },
+  {
+    id: "kmk-capital",
+    title: "KMK Capital",
+    summary: "One website and lead engine for a group of senior living homes",
+    description: "As Business Development Manager, I redesigned the company website to bring every senior living facility under one roof, then designed and ran integrated marketing campaigns across the properties. Web traffic rose by 140% and lead generation by 55%, on a $150K annual budget.",
+    tags: ["Website redesign", "Lead generation", "Integrated campaigns", "Multi-property"],
+    year: "2014-2019",
+    client: "KMK Capital Inc.",
+    role: "Business Development Manager",
+    disciplines: ['web', 'project', 'brand'],
+    status: "Delivered",
+    results: ["+140% web traffic", "+55% lead generation", "$150K annual budget"],
+    category: 'professional',
+    cover: "#2B3A67"
+  },
+  {
+    id: "ai-subject-matter-experts",
+    title: "AISubjectMatterExperts.com",
+    summary: "A trusted hub that matches specialists with vetted remote AI work",
+    description: "A recruitment and lead-generation site run by Livera Labs that connects subject matter experts with legitimate AI training and evaluation platforms. I set the strategy, ethical standards and brand, wrote the content and built it as a code project on Supabase and Netlify, with an AI assistant called Scout to guide experts on the homepage.",
+    tags: ["Supabase", "Netlify", "Conversational AI", "SEO", "Recruitment"],
+    year: "2026",
+    role: "Founder: strategy, brand, content and development",
+    disciplines: ['web', 'ai', 'brand'],
+    status: "In development",
+    category: 'passion',
+    cover: "#0F5B5B"
+  },
+  {
+    id: "ai-evaluation-frameworks",
+    title: "AI model evaluation frameworks",
+    summary: "Rubrics that teach AI models what good work looks like",
+    description: "As an AI trainer I write, code, label and evaluate the work that trains AI models. I built a 42-point rubric for judging AI-generated slide decks on content, storytelling, aesthetics, layout and editability, and a matching multi-criterion method for documents, with structured scoring workbooks and plain-language rationales.",
+    tags: ["AI training", "Evaluation", "Rubric design", "Vibe coding", "Workflow training"],
+    year: "2025-Present",
+    role: "AI trainer and evaluator",
+    disciplines: ['ai'],
+    status: "Ongoing",
+    category: 'professional',
+    cover: "#3A2E5C"
+  },
+  {
+    id: "squishopolis",
+    title: "SQUISHOPOLIS",
+    summary: "A squishy-toy store, from slime logo to storefront",
+    description: "A Shopify store selling squishy toys, with a rainbow-slime bubble-letter logo and a playful storefront built in Lovable and connected to Shopify.",
+    tags: ["Shopify", "Lovable", "Logo design", "Retail brand"],
+    year: "2026",
+    role: "Founder: brand, store build and merchandising",
+    disciplines: ['ecom', 'brand'],
+    status: "In development",
+    category: 'passion',
+    cover: "#C2457A"
+  },
+  {
+    id: "bendiksen-airways",
+    title: "Bendiksen Airways",
+    summary: "Brand kit and bilingual website for a podcast host and coach",
+    description: "A brand kit and a WordPress website revamp for Alexander Bendiksen, podcast host and performance coach. The site switches between Norwegian and English, brings every episode together and adds full analytics, while the brand kit sets out his voice, colours, type and how his names work together.",
+    tags: ["WordPress", "Bilingual", "Brand kit", "Analytics"],
+    year: "2026",
+    client: "Alexander Bendiksen",
+    role: "Brand and web designer",
+    disciplines: ['brand', 'web'],
+    status: "In progress",
+    category: 'professional',
+    cover: "#1E3A5F"
+  },
+  {
+    id: "foodchemy-kids",
+    title: "Foodchemy Kids",
+    summary: "A bilingual recipe lab for ages 8 to 14",
+    description: "A spin-off of Foodchemy for tweens: kid-friendly recipes, an invent-a-recipe lab and food science with badges, with illustration that is fun without being childish. It switches between English and Norwegian and shows each dish's spice level with icons.",
+    tags: ["React", "i18n", "Illustration", "Kids product"],
+    year: "2026",
+    role: "Product lead and developer",
+    disciplines: ['product', 'web'],
+    status: "In development",
+    category: 'passion',
+    cover: "#D9822B"
+  },
+  {
+    id: "livera-labs-brand",
+    title: "Livera Labs brand system",
+    summary: "One master brand, a colour for every division",
+    description: "Brand Guidelines v1.0 for my own technology company: a navy master brand, with each division given its own secondary colour, used across every company website and product.",
+    tags: ["Brand guidelines", "Brand architecture", "Design system"],
+    year: "2026",
+    role: "Founder and brand designer",
+    disciplines: ['brand'],
+    status: "Live",
+    category: 'passion',
+    cover: "#1B2A5A"
+  },
+  {
+    id: "sprinklesquad",
+    title: "SprinkleSquad",
+    summary: "A family chore-and-rewards app, co-designed with kids",
+    description: "A family chore-and-rewards app designed and tested with the children who use it, turning everyday jobs into a game the whole household can share.",
+    tags: ["Product design", "User testing", "Family tech"],
+    year: "2024-Present",
+    role: "Product lead and developer",
+    disciplines: ['product', 'web'],
+    status: "In development",
+    category: 'passion',
+    cover: "#E0A93B",
+    links: [{ label: "View repository", url: "https://github.com/brendaleearmstrong/sprinkle-squad" }]
   }
 ];
 
