@@ -419,15 +419,16 @@ export const projects: Project[] = [
   {
     id: "sumsum",
     title: "SumSum",
-    summary: "[One line on what SumSum does]",
-    description: "[What SumSum is, who it's for and how it's built.]",
-    tags: ["[Stack]"],
+    summary: "Your money, summed up: a currency converter, calculator and tip splitter",
+    description: "A pocket money app for people who live between currencies. SumSum converts between euros, Canadian dollars, Norwegian kroner and US dollars at live exchange rates, and adds a calculator, a tip splitter and a saved history. It also works offline.",
+    tags: ["Live exchange rates", "Offline-ready", "Lovable", "Fintech"],
     year: "2025-Present",
-    role: "Founder and developer",
+    role: "Founder: product, design and development",
     disciplines: ['product', 'web'],
-    status: "In development",
+    status: "Live",
     category: 'passion',
-    cover: "#2B3A67"
+    cover: "#2B3A67",
+    links: [{ label: "Open SumSum", url: "https://sumsumapp.lovable.app/" }]
   }
 ];
 
