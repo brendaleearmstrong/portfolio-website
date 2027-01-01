@@ -1,88 +1,75 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { useLang } from '../i18n';
+import LangToggle from './LangToggle';
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
+  const [open, setOpen] = useState(false);
+  const { t } = useLang();
 
-  const navLinks = [
-    { path: '/about', label: 'About' },
-    { path: '/portfolio', label: 'Work' },
-    { path: '/expertise', label: 'Expertise' },
-    { path: '/articles', label: 'Insights' },
-    { path: '/contact', label: 'Contact' }
+  const links = [
+    { to: '/work', label: t.navWork },
+    { to: '/#services', label: t.navServices },
+    { to: '/blog', label: t.navBlog },
+    { to: '/#tools', label: t.navTools },
+    { to: '/about', label: t.navAbout },
   ];
 
-  const isActive = (path: string) => location.pathname === path;
-
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-black/10">
-      <nav className="max-w-[1400px] mx-auto px-8 lg:px-16">
-        <div className="flex items-center justify-between h-20">
-          <Link to="/" className="group flex items-center gap-3">
-            <img
-              src="/ba-icon copy.png"
-              alt="BA"
-              className="w-10 h-10 border-2 border-black/10 group-hover:border-black/30 transition-all"
-            />
-            <div className="flex flex-col">
-              <span className="font-display text-xl font-semibold tracking-tight">
-                Brenda Armstrong
-              </span>
-              <span className="text-xs text-black/50 font-medium">
-                Digital Experience Architect
-              </span>
-            </div>
-          </Link>
+    <header className="sticky top-0 z-50 bg-navy text-white border-b border-navy-2">
+      <nav aria-label="Main" className="wrap flex items-center justify-between gap-4 py-3">
+        <Link to="/" className="flex items-center gap-3 text-white no-underline" onClick={() => setOpen(false)}>
+          <span className="w-10 h-10 bg-berry flex items-center justify-center font-black text-base tracking-wide">BA</span>
+          <span className="font-extrabold text-lg">Brenda Armstrong</span>
+        </Link>
 
-          <div className="hidden lg:flex items-center gap-12">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`relative text-sm font-medium transition-colors ${
-                  isActive(link.path)
-                    ? 'text-black'
-                    : 'text-black/50 hover:text-black'
-                }`}
-              >
-                {link.label}
-                {isActive(link.path) && (
-                  <span className="absolute -bottom-5 left-0 right-0 h-[2px] bg-black"></span>
-                )}
+        <div className="hidden lg:flex items-center gap-6 text-[15px] font-medium">
+          {links.map((l) =>
+            l.to.includes('#') ? (
+              <Link key={l.to} to={l.to} className="hover:text-berry-soft">
+                {l.label}
               </Link>
-            ))}
-          </div>
-
-          <button
-            className="lg:hidden p-2 hover:bg-black/5 transition-colors"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+            ) : (
+              <NavLink key={l.to} to={l.to} className={({ isActive }) => (isActive ? 'text-berry-soft' : 'hover:text-berry-soft')}>
+                {l.label}
+              </NavLink>
+            )
+          )}
+          <LangToggle />
+          <Link to="/contact" className="btn-berry min-h-[44px] px-5">
+            {t.navCta}
+          </Link>
         </div>
 
-        {isOpen && (
-          <div className="lg:hidden py-8 space-y-6 border-t border-black/10">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                onClick={() => setIsOpen(false)}
-                className={`block text-lg font-medium transition-colors ${
-                  isActive(link.path)
-                    ? 'text-black'
-                    : 'text-black/50'
-                }`}
-              >
-                {link.label}
+        <div className="flex lg:hidden items-center gap-3">
+          <LangToggle />
+          <button
+            type="button"
+            className="w-11 h-11 flex items-center justify-center border border-navy-3"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-label={t.menu}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+      </nav>
+
+      {open && (
+        <div className="lg:hidden border-t border-navy-2">
+          <div className="wrap py-4 flex flex-col">
+            {links.map((l) => (
+              <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="py-3 text-lg font-bold border-b border-navy-2">
+                {l.label}
               </Link>
             ))}
+            <Link to="/contact" onClick={() => setOpen(false)} className="btn-berry mt-4">
+              {t.navCta}
+            </Link>
           </div>
-        )}
-      </nav>
+        </div>
+      )}
     </header>
   );
 }

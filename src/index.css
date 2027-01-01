@@ -1,49 +1,87 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    letter-spacing: -0.01em;
-    color: #000000;
+    font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+    color: #16203f;
     background: #ffffff;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  .font-display {
-    font-family: 'Playfair Display', serif;
-    letter-spacing: -0.02em;
+  h1, h2, h3, h4 {
+    letter-spacing: -0.015em;
   }
 
-  .font-sans {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
-    letter-spacing: -0.02em;
+  :focus-visible {
+    outline: 3px solid #a31a5b;
+    outline-offset: 2px;
   }
 }
 
 @layer components {
+  .wrap {
+    @apply max-w-[1240px] mx-auto px-5 sm:px-8;
+  }
+
+  .kicker {
+    @apply font-mono text-[13px] text-berry;
+  }
+
+  .h2 {
+    @apply text-4xl sm:text-5xl font-black leading-[1.05];
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 font-bold transition-colors;
+  }
+
+  .btn-berry {
+    @apply btn bg-berry text-white hover:bg-berry-dark;
+  }
+
+  .btn-navy {
+    @apply btn bg-navy text-white hover:bg-navy-2;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-navy text-navy hover:bg-navy hover:text-white;
+  }
+
+  .btn-outline-light {
+    @apply btn border-2 border-white text-white hover:bg-white hover:text-navy;
+  }
+
+  .field {
+    @apply w-full min-h-[48px] border border-navy px-3 text-base bg-white focus:outline-none focus:ring-2 focus:ring-berry;
+  }
+
   .article-content h2 {
-    @apply text-3xl font-bold mt-12 mb-6 text-black;
+    @apply text-3xl font-extrabold mt-12 mb-5 text-navy;
   }
 
   .article-content h3 {
-    @apply text-2xl font-bold mt-8 mb-4 text-black;
+    @apply text-2xl font-extrabold mt-8 mb-4 text-navy;
   }
 
   .article-content p {
-    @apply mb-6 leading-relaxed;
+    @apply mb-5 leading-relaxed;
   }
 
   .article-content ul {
-    @apply list-disc list-inside mb-6 space-y-2 ml-4;
+    @apply list-disc pl-6 mb-6 space-y-2;
+  }
+
+  .article-content ol {
+    @apply list-decimal pl-6 mb-6 space-y-2;
   }
 
   .article-content li {
@@ -51,7 +89,7 @@
   }
 
   .article-content strong {
-    @apply font-bold text-black;
+    @apply font-bold text-navy;
   }
 
   .article-content em {
