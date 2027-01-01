@@ -279,8 +279,8 @@ export const services: { title: Bi; body: Bi }[] = [
   {
     title: ['eCommerce development & management', 'Utvikling og drift av netthandel'],
     body: [
-      'I build your store, then run it with you: products, inventory, suppliers, promotions, payments, shipping, conversion and monthly reporting, on Shopify or a custom build.',
-      'Jeg bygger nettbutikken din og drifter den sammen med deg: produkter, lager, leverandører, kampanjer, betaling, frakt, konvertering og månedlig rapportering, i Shopify eller en egen løsning.',
+      'I build your store, then run it with you: products, inventory, suppliers, promotions, payments, shipping, conversion and monthly reporting. Platforms: Shopify and Shopify Plus, BigCommerce, Squarespace, WooCommerce and custom builds.',
+      'Jeg bygger nettbutikken din og drifter den sammen med deg: produkter, lager, leverandører, kampanjer, betaling, frakt, konvertering og månedlig rapportering. Plattformer: Shopify og Shopify Plus, BigCommerce, Squarespace, WooCommerce og egne løsninger.',
     ],
   },
   {

@@ -26,6 +26,7 @@ const en = {
   build: 'Build',
   market: 'Market, full stack',
   automate: 'Automate',
+  sell: 'Sell online',
 
   whyKicker: 'Why both',
   whyTitle: 'Two full stacks. One person.',
@@ -150,6 +151,7 @@ const no: Dict = {
   build: 'Bygge',
   market: 'Markedsføre, hele veien',
   automate: 'Automatisere',
+  sell: 'Selge på nett',
 
   whyKicker: 'Hvorfor begge',
   whyTitle: 'To fulle stacker. Én person.',

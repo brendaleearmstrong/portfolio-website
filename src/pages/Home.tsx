@@ -49,13 +49,14 @@ export default function Home() {
 
       {/* Toolkit */}
       <section aria-label="Toolkit" className="border-b border-line">
-        <div className="wrap grid md:grid-cols-3">
+        <div className="wrap grid sm:grid-cols-2 lg:grid-cols-4">
           {[
             [t.build, 'React · Node · Express · PostgreSQL · Supabase · Java Spring Boot · Python · AWS'],
-            [t.market, 'SEO · Google & Meta ads · Email & CRM · HubSpot · Shopify · eCommerce · Analytics'],
+            [t.sell, 'Shopify · Shopify Plus · BigCommerce · Squarespace · WooCommerce · WordPress'],
+            [t.market, 'SEO · Google & Meta ads · Email & CRM · HubSpot · Content · Analytics'],
             [t.automate, 'AI agents · Claude · Zapier · Notion · Netlify · GitHub Actions'],
           ].map(([label, items], i) => (
-            <div key={label} className={`py-7 md:px-6 ${i === 0 ? 'md:pl-0' : ''} ${i < 2 ? 'border-b md:border-b-0 md:border-r border-line' : ''} flex flex-col gap-2`}>
+            <div key={label} className={`py-7 sm:px-6 ${i % 2 === 0 ? 'sm:pl-0 lg:pl-6' : ''} ${i === 0 ? 'lg:pl-0' : ''} border-line ${i < 3 ? 'border-b lg:border-b-0' : ''} ${i === 2 ? 'sm:border-b-0' : ''} ${i % 2 === 0 ? 'sm:border-r' : 'lg:border-r'} ${i === 3 ? 'lg:border-r-0' : ''} flex flex-col gap-2`}>
               <span className="kicker">0{i + 1} / {label}</span>
               <span className="leading-relaxed">{items}</span>
             </div>
