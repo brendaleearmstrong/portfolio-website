@@ -9,7 +9,7 @@ export default function Blog() {
   return (
     <>
       <section className="bg-navy text-white">
-        <div className="wrap py-16 lg:py-20 flex flex-col gap-4 max-w-4xl">
+        <div className="wrap py-16 lg:py-20 flex flex-col gap-4">
           <span className="font-mono text-[13px] text-berry-soft">{t.blogKicker}</span>
           <h1 className="text-5xl sm:text-6xl font-black leading-none">{t.blogTitle}</h1>
           <p className="text-lg leading-relaxed text-fog max-w-2xl">{t.blogSub}</p>

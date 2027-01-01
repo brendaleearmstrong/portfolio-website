@@ -2,7 +2,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { useLang } from '../i18n';
 import { work } from '../data/work';
-import { StatusTag } from '../components/WorkCard';
+import { StatusTag, WorkTile } from '../components/WorkCard';
 
 export default function WorkDetail() {
   const { id } = useParams<{ id: string }>();
@@ -39,8 +39,12 @@ export default function WorkDetail() {
           <div className="aspect-video border border-navy bg-navy">
             <iframe src={item.videoUrl} title={`${item.name} demo`} className="w-full h-full" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
           </div>
-        ) : (
+        ) : item.image ? (
           <img src={item.image} alt={`${item.name} screenshot`} className="w-full border border-navy" />
+        ) : (
+          <div className="aspect-[16/6] border border-navy">
+            <WorkTile item={item} />
+          </div>
         )}
 
         <div className="flex flex-col lg:flex-row gap-10">

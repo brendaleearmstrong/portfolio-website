@@ -1,7 +1,7 @@
 import type { Bi } from '../i18n';
 
-export type WorkCat = 'apps' | 'ai' | 'websites' | 'ecommerce' | 'brand';
-export type WorkStatus = 'live' | 'brand' | 'demo';
+export type WorkCat = 'apps' | 'ai' | 'websites' | 'ecommerce' | 'brand' | 'leadership';
+export type WorkStatus = 'live' | 'brand' | 'demo' | 'led';
 
 export interface WorkLink {
   label: Bi;
@@ -15,7 +15,8 @@ export interface Work {
   status: WorkStatus;
   cats: WorkCat[];
   year: string;
-  image: string;
+  image?: string;
+  tile?: Bi;
   summary: Bi;
   body: Bi;
   role: Bi;
@@ -211,6 +212,49 @@ export const work: Work[] = [
     links: [visit('https://livera-labs.com')],
   },
   {
+    id: 'love-local-campaign',
+    name: 'Love Local · Labrador West Chamber of Commerce',
+    type: ['Campaign & digital publishing', 'Kampanje og digital publisering'],
+    status: 'led',
+    cats: ['leadership', 'brand'],
+    year: '2020',
+    image: '/connections.webp',
+    summary: [
+      'A multi-platform “Love Local” campaign during Covid-19, launching the Connections eMagazine and the Morning Brew podcast for local businesses.',
+      'En «Love Local»-kampanje på flere plattformer under covid-19, med lanseringen av eMagasinet Connections og podkasten Morning Brew for lokale bedrifter.',
+    ],
+    body: [
+      'As project manager under contract, I led the Chamber in developing and launching its “Love Local / Support Lab West” initiative during the pandemic. With ACOA funding, I built the strategy and the products: the Connections digital eMagazine and the Morning Brew podcast featuring local businesses. The campaign strengthened community ties and gave local enterprises vital support through a hard year.',
+      'Som innleid prosjektleder ledet jeg handelskammeret gjennom utvikling og lansering av «Love Local / Support Lab West» under pandemien. Med støtte fra ACOA laget jeg strategien og produktene: det digitale eMagasinet Connections og podkasten Morning Brew, med lokale bedrifter i fokus. Kampanjen styrket fellesskapet og ga lokale bedrifter viktig støtte gjennom et vanskelig år.',
+    ],
+    role: ['Project manager: strategy, digital publishing and podcast production, with agency partner Hello Creative Marketing Studio', 'Prosjektleder: strategi, digital publisering og podkastproduksjon, med byråpartner Hello Creative Marketing Studio'],
+    stack: ['Project management', 'Digital publishing', 'Podcast production', 'Community engagement'],
+    links: [
+      { label: ['Connections eMagazine: launch issue', 'Connections eMagasin: første utgave'], url: 'https://www.flipsnack.com/labwestchamber/lab-west-chambers-connections-emagazine-issue-1-draft.html' },
+      { label: ['Morning Brew podcast: launch episode', 'Morning Brew-podkasten: første episode'], url: 'https://www.podchaser.com/podcasts/the-morning-brew-podcast-labra-1495925' },
+    ],
+  },
+  {
+    id: 'corporate-brand-programme',
+    name: 'Corporate brand programme',
+    type: ['Brand & communications leadership', 'Ledelse av merkevare og kommunikasjon'],
+    status: 'led',
+    cats: ['leadership', 'brand'],
+    year: '2021–22',
+    tile: ['$3.8M brand programme · mining sector', '3,8 mill. dollar merkevareprogram · gruvesektoren'],
+    summary: [
+      'Led a $3.8M annual brand and communications programme for a mining company: new website, video, signage, core values and its first digital sustainability report.',
+      'Ledet et årlig merkevare- og kommunikasjonsprogram på 3,8 millioner dollar for et gruveselskap: ny nettside, video, skilting, verdier og selskapets første digitale bærekraftsrapport.',
+    ],
+    body: [
+      'As Principal Advisor, Brand & Communications, I led the company’s corporate brand enhancement from strategy to rollout: a redesigned corporate website with a full investors module, videography and photography, signage and promotional materials, directing the agency partners who produced them. I developed a company-wide core values system with integrated digital communications, created the first digital sustainability report (improving transparency metrics by 60%) and a digital-first onboarding and wellness programme linked to a 45% improvement in retention. I managed the budget with a 15% efficiency gain and supported digital planning for a $40M production expansion.',
+      'Som Principal Advisor for merkevare og kommunikasjon ledet jeg selskapets merkevareløft fra strategi til gjennomføring: ny nettside med investormodul, video og foto, skilting og profilmateriell, og jeg styrte byråene som produserte dem. Jeg utviklet et verdisystem for hele selskapet med digital kommunikasjon, laget den første digitale bærekraftsrapporten (60 % bedre åpenhetsmålinger) og et digitalt introduksjons- og helseprogram knyttet til 45 % bedre tilbakeholdelse av ansatte. Jeg styrte budsjettet med 15 % bedre effektivitet og støttet den digitale planleggingen av en produksjonsutvidelse på 40 millioner dollar.',
+    ],
+    role: ['Principal Advisor, Brand & Communications', 'Principal Advisor, merkevare og kommunikasjon'],
+    stack: ['Brand strategy', 'Corporate website', 'Video & photo', 'Sustainability reporting', 'Agency management'],
+    links: [],
+  },
+  {
     id: 'misight',
     name: 'MiSight',
     type: ['Analytics platform', 'Analyseplattform'],
@@ -301,4 +345,75 @@ export const tools: { name: string; url: string; cat: Bi; why: Bi }[] = [
   { name: 'Zapier', url: 'https://zapier.com', cat: ['Automation', 'Automatisering'], why: ['Connects your apps so leads and orders move on their own.', 'Kobler appene dine så leads og ordre flyter av seg selv.'] },
   { name: 'Notion', url: 'https://www.notion.so', cat: ['Planning', 'Planlegging'], why: ['My project hub for content calendars, roadmaps and notes.', 'Prosjekthuben min for innholdskalender, veikart og notater.'] },
   { name: 'Canva', url: 'https://www.canva.com', cat: ['Design', 'Design'], why: ['Quick, on-brand graphics for social posts and ads.', 'Raske grafikker i riktig stil for sosiale medier og annonser.'] },
+];
+
+export interface Role {
+  title: Bi;
+  org: Bi;
+  period: string;
+  points: Bi[];
+}
+
+export const career: Role[] = [
+  {
+    title: ['Full-Stack Developer, Marketer & Digital Consultant', 'Fullstack-utvikler, markedsfører og digital rådgiver'],
+    org: ['Self-employed · Livera Labs Inc.', 'Selvstendig · Livera Labs Inc.'],
+    period: '2019 –',
+    points: [
+      ['Design, build and launch web apps, AI tools and online stores for my own products and for clients.', 'Designer, bygger og lanserer nettapper, KI-verktøy og nettbutikker for egne produkter og for kunder.'],
+      ['Lead AI strategies: automation, AI assistants and personalised user experiences.', 'Leder KI-strategier: automatisering, KI-assistenter og personlige brukeropplevelser.'],
+      ['Set up marketing automation, CRM and performance dashboards alongside brand and content systems.', 'Setter opp markedsautomatisering, CRM og resultatdashbord sammen med merkevare- og innholdssystemer.'],
+    ],
+  },
+  {
+    title: ['Principal Advisor, Brand & Communications', 'Principal Advisor, merkevare og kommunikasjon'],
+    org: ['Mining company · $3.8M annual budget', 'Gruveselskap · årlig budsjett på 3,8 mill. dollar'],
+    period: '2021 – 2022',
+    points: [
+      ['Led the corporate brand programme: website with investors module, video, photography and signage.', 'Ledet merkevareprogrammet: nettside med investormodul, video, foto og skilting.'],
+      ['Created the first digital sustainability report, improving transparency metrics by 60%.', 'Laget den første digitale bærekraftsrapporten, med 60 % bedre åpenhetsmålinger.'],
+      ['Built a digital-first onboarding and wellness programme linked to a 45% improvement in retention.', 'Bygget et digitalt introduksjons- og helseprogram knyttet til 45 % bedre tilbakeholdelse.'],
+      ['Delivered a 15% budget efficiency gain and supported planning for a $40M expansion.', 'Oppnådde 15 % bedre budsjetteffektivitet og støttet planleggingen av en utvidelse på 40 mill. dollar.'],
+    ],
+  },
+  {
+    title: ['Business Development Manager', 'Forretningsutvikler'],
+    org: ['Senior living property group', 'Eiendomsselskap innen seniorboliger'],
+    period: '2014 – 2019',
+    points: [
+      ['Led a website redesign bringing every property together, increasing web traffic by 140%.', 'Ledet en ny nettside som samlet alle eiendommene, med 140 % mer nettrafikk.'],
+      ['Designed and ran integrated campaigns that increased lead generation by 55%.', 'Planla og gjennomførte integrerte kampanjer som ga 55 % flere leads.'],
+      ['Led digital innovation across multiple properties.', 'Ledet digital innovasjon på tvers av flere eiendommer.'],
+    ],
+  },
+  {
+    title: ['eCommerce Manager', 'Netthandelssjef'],
+    org: ['Major tourism destination', 'Stort reisemål'],
+    period: '2007 – 2014',
+    points: [
+      ['Managed the eCommerce platform and online revenue strategy.', 'Ansvarlig for netthandelsplattformen og strategien for inntekter på nett.'],
+      ['Led digital transformation and marketing campaigns that drove visits and online revenue.', 'Ledet digital omstilling og markedsføringskampanjer som økte besøk og inntekter på nett.'],
+      ['Grew the business with partners such as Expedia through digital and onsite campaigns.', 'Økte salget sammen med partnere som Expedia gjennom digitale kampanjer og kampanjer på stedet.'],
+    ],
+  },
+];
+
+export const skills: { group: Bi; items: string }[] = [
+  { group: ['Development', 'Utvikling'], items: 'JavaScript · TypeScript · Java · Python · React · Node · Express · Spring Boot · REST APIs · PostgreSQL · MongoDB · MySQL · Supabase · Three.js · Git/GitHub · JUnit · Postman' },
+  { group: ['Cloud & DevOps', 'Sky og DevOps'], items: 'AWS (solution architecture) · Docker · Kubernetes · GitHub Actions · Jenkins · Netlify · Render' },
+  { group: ['eCommerce', 'Netthandel'], items: 'Shopify · Shopify Plus · BigCommerce · Squarespace · WooCommerce · WordPress · Webflow · Wix' },
+  { group: ['Marketing technology', 'Markedsteknologi'], items: 'Google Marketing Platform · Google Ads · Meta Business Suite · LinkedIn Campaign Manager · SEMrush · Moz Pro · HubSpot · Mailchimp · Constant Contact · Hootsuite · Sprout Social · Meltwater' },
+  { group: ['Analytics & data', 'Analyse og data'], items: 'Google Analytics 4 · Power BI · Tableau · Hotjar · A/B testing · Matplotlib · Seaborn' },
+  { group: ['AI & content', 'KI og innhold'], items: 'Claude · ChatGPT · GitHub Copilot · Lovable · Bolt · Replit · Midjourney · DALL-E · Runway · Synthesia · Adobe Creative Suite · Canva · Figma' },
+  { group: ['Business systems', 'Forretningssystemer'], items: 'Salesforce · HubSpot · Microsoft Dynamics · Ellipse ERP · Notion · Zapier' },
+];
+
+export const highlights: Bi[] = [
+  ['Overall Excellence Award, Full Stack Software Development (Keyin College)', 'Pris for beste helhetlige prestasjon, fullstack-utvikling (Keyin College)'],
+  ['Find Your Future in Tech Scholarship (TechNL)', 'Stipendet Find Your Future in Tech (TechNL)'],
+  ['Digital Transformation Certificate (University of Waterloo)', 'Sertifikat i digital omstilling (University of Waterloo)'],
+  ['AWS Academy: Cloud Architecting, Cloud Developing, Cloud Foundations', 'AWS Academy: Cloud Architecting, Cloud Developing, Cloud Foundations'],
+  ['ICTC-CTIC Level 2 DevOps Specialist · DevOps on AWS Specialization', 'ICTC-CTIC DevOps Specialist nivå 2 · DevOps on AWS Specialization'],
+  ['Certified Psychologically Safe Leader (University of New Brunswick)', 'Sertifisert psykologisk trygg leder (University of New Brunswick)'],
+  ['Mental Health First Aider (Mental Health Commission of Canada)', 'Førstehjelp for psykisk helse (Mental Health Commission of Canada)'],
 ];
