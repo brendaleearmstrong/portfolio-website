@@ -13,7 +13,7 @@ const en = {
   menu: 'Menu',
   langLabel: 'Language',
 
-  status: 'Open to full-time roles and freelance projects · Vestland, Norway',
+  status: 'Canadian · Working remotely · Open to full-time roles and freelance projects',
   h1a: 'Full-stack developer.',
   h1b: 'Full-stack marketer.',
   heroSub:
@@ -66,11 +66,11 @@ const en = {
   servTitle: 'How I can help',
 
   aboutKicker: 'About',
-  aboutTitle: 'From Newfoundland to the fjords',
+  aboutTitle: 'Canadian, remote, always building',
   about1:
     'I started in digital in 2002 and spent the next twenty years on the business side: running eCommerce for a major tourism destination, growing leads for a property group and leading a large brand programme for a mining company. I led the projects, the budgets and the agency teams who built them.',
   about2:
-    'Then I went back to school for full-stack development, finished with the Overall Excellence Award, and started building myself. Now I live in Vestland, Norway, with my family and a flock of chickens, and I build and market every day.',
+    'Then I went back to school for full-stack development, finished with the Overall Excellence Award, and started building myself. I’m Canadian, I work remotely with clients and teams anywhere, and I build and market every day.',
   stat1: 'years in digital, from eCommerce to AI',
   stat2: 'annual brand programme led, mining sector',
   stat3: 'web traffic after a website project I led',
@@ -130,7 +130,7 @@ const en = {
   skillsTitle: 'Technical and marketing toolkit',
   credentialId: 'Credential ID',
 
-  footer: 'Built by me in Vestland, Norway',
+  footer: 'Canadian · Working remotely · Built by me',
   rights: 'All rights reserved.',
   notFound: 'Page not found',
   goHome: 'Back to the home page',
@@ -148,7 +148,7 @@ const no: Dict = {
   menu: 'Meny',
   langLabel: 'Språk',
 
-  status: 'Åpen for faste stillinger og frilansprosjekter · Vestland, Norge',
+  status: 'Kanadisk · Jobber på fjernarbeid · Åpen for faste stillinger og frilansprosjekter',
   h1a: 'Fullstack-utvikler.',
   h1b: 'Fullstack-markedsfører.',
   heroSub:
@@ -201,11 +201,11 @@ const no: Dict = {
   servTitle: 'Slik kan jeg hjelpe',
 
   aboutKicker: 'Om meg',
-  aboutTitle: 'Fra Newfoundland til fjordene',
+  aboutTitle: 'Kanadisk, på fjernarbeid, bygger alltid',
   about1:
     'Jeg startet med digitalt i 2002 og jobbet de neste tjue årene på forretningssiden: drev netthandel for et stort reisemål, økte antall leads for et eiendomsselskap og ledet et stort merkevareprogram for et gruveselskap. Jeg ledet prosjektene, budsjettene og byråene som bygget dem.',
   about2:
-    'Så tok jeg utdanning i fullstack-utvikling, fikk prisen for beste helhetlige prestasjon, og begynte å bygge selv. Nå bor jeg i Vestland med familien og en flokk høner, og jeg bygger og markedsfører hver dag.',
+    'Så tok jeg utdanning i fullstack-utvikling, fikk prisen for beste helhetlige prestasjon, og begynte å bygge selv. Jeg er kanadisk, jobber på fjernarbeid med kunder og team hvor som helst, og jeg bygger og markedsfører hver dag.',
   stat1: 'år med digitalt, fra netthandel til KI',
   stat2: 'årlig merkevareprogram ledet, gruvesektoren',
   stat3: 'mer nettrafikk etter et nettstedsprosjekt jeg ledet',
@@ -265,7 +265,7 @@ const no: Dict = {
   skillsTitle: 'Verktøykasse for teknologi og markedsføring',
   credentialId: 'Sertifikat-ID',
 
-  footer: 'Bygget av meg i Vestland',
+  footer: 'Kanadisk · Jobber på fjernarbeid · Bygget av meg',
   rights: 'Alle rettigheter forbeholdt.',
   notFound: 'Fant ikke siden',
   goHome: 'Tilbake til forsiden',
