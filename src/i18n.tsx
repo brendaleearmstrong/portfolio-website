@@ -32,7 +32,7 @@ const en = {
   whyTitle: 'Two full stacks. One person.',
   devTitle: 'Full-stack developer',
   devBody:
-    'Full-stack apps on PERN, Supabase and Spring Boot, from database design to deployment. Clean code, tested and documented, with AI-assisted speed.',
+    'My core stack is PERN (PostgreSQL, Express, React and Node), plus TypeScript, Supabase, Java Spring Boot, Python and more, from database design to deployment. Clean code, tested and documented, with AI-assisted speed.',
   mktTitle: 'Full-stack marketer',
   mktBody:
     'The whole funnel, front to back: brand, content, SEO, social, email, paid ads, CRM, analytics and conversion. I know what a product has to do to sell, so I build it in from day one.',
@@ -167,7 +167,7 @@ const no: Dict = {
   whyTitle: 'To fulle stacker. Én person.',
   devTitle: 'Fullstack-utvikler',
   devBody:
-    'Fullstack-apper med PERN, Supabase og Spring Boot, fra databasedesign til lansering. Ren, testet og dokumentert kode, i KI-assistert tempo.',
+    'Kjernestacken min er PERN (PostgreSQL, Express, React og Node), pluss TypeScript, Supabase, Java Spring Boot, Python og mer, fra databasedesign til lansering. Ren, testet og dokumentert kode, i KI-assistert tempo.',
   mktTitle: 'Fullstack-markedsfører',
   mktBody:
     'Hele trakten, fra start til slutt: merkevare, innhold, SEO, sosiale medier, e-post, betalte annonser, CRM, analyse og konvertering. Jeg vet hva et produkt må gjøre for å selge, så jeg bygger det inn fra første dag.',

@@ -399,7 +399,8 @@ export const career: Role[] = [
 ];
 
 export const skills: { group: Bi; items: string }[] = [
-  { group: ['Development', 'Utvikling'], items: 'JavaScript · TypeScript · Java · Python · React · Node · Express · Spring Boot · REST APIs · PostgreSQL · MongoDB · MySQL · Supabase · Three.js · Git/GitHub · JUnit · Postman' },
+  { group: ['Core stack: PERN', 'Kjernestack: PERN'], items: 'PostgreSQL · Express · React · Node' },
+  { group: ['Development', 'Utvikling'], items: 'JavaScript · TypeScript · Java · Python · Spring Boot · REST APIs · Supabase · MongoDB · MySQL · Three.js · Git/GitHub · JUnit · Postman' },
   { group: ['Cloud & DevOps', 'Sky og DevOps'], items: 'AWS (solution architecture) · Docker · Kubernetes · GitHub Actions · Jenkins · Netlify · Render' },
   { group: ['eCommerce', 'Netthandel'], items: 'Shopify · Shopify Plus · BigCommerce · Squarespace · WooCommerce · WordPress · Webflow · Wix' },
   { group: ['Marketing technology', 'Markedsteknologi'], items: 'Google Marketing Platform · Google Ads · Meta Business Suite · LinkedIn Campaign Manager · SEMrush · Moz Pro · HubSpot · Mailchimp · Constant Contact · Hootsuite · Sprout Social · Meltwater' },

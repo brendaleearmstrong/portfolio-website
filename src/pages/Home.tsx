@@ -51,7 +51,7 @@ export default function Home() {
       <section aria-label="Toolkit" className="border-b border-line">
         <div className="wrap grid sm:grid-cols-2 lg:grid-cols-4">
           {[
-            [t.build, 'React · Node · Express · PostgreSQL · Supabase · Java Spring Boot · Python · AWS'],
+            [t.build, 'PERN stack: PostgreSQL · Express · React · Node, plus TypeScript · Supabase · Java Spring Boot · Python · Three.js · AWS'],
             [t.sell, 'Shopify · Shopify Plus · BigCommerce · Squarespace · WooCommerce · WordPress'],
             [t.market, 'SEO · Google & Meta ads · Email & CRM · HubSpot · Content · Analytics'],
             [t.automate, 'AI agents · Claude · Zapier · Notion · Netlify · GitHub Actions'],
