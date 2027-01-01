@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight, Award } from 'lucide-react';
+import { ArrowDown, ArrowRight, Award, Check } from 'lucide-react';
 import { useLang } from '../i18n';
 import { work, services, tools, highlights } from '../data/work';
 import { articles, testimonials } from '../data/portfolio';
@@ -72,14 +72,22 @@ export default function Home() {
               <span className="text-berry-soft">{t.sHeroB}</span>
             </h1>
             <p className="text-lg sm:text-xl leading-relaxed text-fog max-w-[620px]">{t.sHeroSub}</p>
+            <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-[15px] text-white max-w-[640px]">
+              {[t.proof1, t.proof2, t.proof3, t.proof4].map((p) => (
+                <li key={p} className="flex gap-2.5 items-start">
+                  <Check size={18} className="text-[#3DDC97] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
             <div className="flex flex-wrap items-center gap-3">
-              <a href="#chapter-1" className="btn-berry min-h-[54px] px-7">
-                {t.sReadStory} <ArrowDown size={18} aria-hidden="true" />
-              </a>
-              <Link to="/work" className="btn-outline-light min-h-[54px] px-7">{t.ctaWork}</Link>
-              <Link to="/contact" className="inline-flex items-center gap-2 font-bold px-2 min-h-[54px] hover:text-berry-soft">
+              <Link to="/contact" className="btn-berry min-h-[54px] px-7">
                 {t.ctaHire} <ArrowRight size={18} aria-hidden="true" />
               </Link>
+              <Link to="/work" className="btn-outline-light min-h-[54px] px-7">{t.ctaWork}</Link>
+              <a href="#chapter-1" className="inline-flex items-center gap-2 font-bold px-2 min-h-[54px] hover:text-berry-soft">
+                {t.sReadStory} <ArrowDown size={18} aria-hidden="true" />
+              </a>
             </div>
           </div>
           <div className="lg:flex-1 relative pl-5 max-w-md w-full mx-auto lg:mx-0">
@@ -158,7 +166,7 @@ export default function Home() {
         </div>
         <div className="flex flex-col gap-4">
           <h3 className="text-2xl font-black">{t.servTitle}</h3>
-          <div className="grid sm:grid-cols-2 xl:grid-cols-4 border-t border-l border-navy">
+          <div className="grid sm:grid-cols-2 xl:grid-cols-3 border-t border-l border-navy">
             {services.map((s, i) => (
               <div key={i} className="p-6 bg-white border-r border-b border-navy flex flex-col gap-3">
                 <span className="text-4xl font-black text-berry leading-none">0{i + 1}</span>

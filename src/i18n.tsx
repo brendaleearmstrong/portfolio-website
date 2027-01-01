@@ -5,11 +5,15 @@ export type Bi = [string, string];
 
 const en = {
   navWork: 'Work',
-  sHello: 'Hi, I’m Brenda.',
-  sHeroA: 'I build the product.',
-  sHeroB: 'Then I get it sold.',
-  sHeroSub: 'Canadian full-stack developer and full-stack marketer, working remotely. This is how I got here, what I build now, and what I can build for you.',
+  sHello: 'Hi, I’m Brenda Armstrong.',
+  sHeroA: 'I build with AI.',
+  sHeroB: 'And I make AI better.',
+  sHeroSub: 'I ship real products with AI, and I train and evaluate AI models as an expert writer, evaluator, vibe coder and workflow trainer. Behind that: digital and eCommerce projects since 2002 and a full-stack PERN toolkit. Hire me for AI roles, contracts and product builds.',
   sReadStory: 'Read my story',
+  proof1: 'Live AI-built products you can try today',
+  proof2: 'AI training: evaluation, rubrics, expert writing, vibe coding, workflows',
+  proof3: 'Expertise in software, eCommerce, marketing and web analytics',
+  proof4: 'Canadian, remote, English and Norwegian',
   ch: 'Chapter',
   c1Kicker: 'Where I started · 2002 to 2019',
   c1Title: 'Leading digital projects since 2002.',
@@ -38,7 +42,7 @@ const en = {
   menu: 'Menu',
   langLabel: 'Language',
 
-  status: 'Canadian · Working remotely · Open to full-time roles and freelance projects',
+  status: 'Canadian · Remote · Available for AI roles and contracts',
   h1a: 'Full-stack developer.',
   h1b: 'Full-stack marketer.',
   heroSub:
@@ -165,11 +169,15 @@ type Dict = typeof en;
 
 const no: Dict = {
   navWork: 'Arbeid',
-  sHello: 'Hei, jeg er Brenda.',
-  sHeroA: 'Jeg bygger produktet.',
-  sHeroB: 'Så får jeg det solgt.',
-  sHeroSub: 'Kanadisk fullstack-utvikler og fullstack-markedsfører på fjernarbeid. Her er veien hit, hva jeg bygger nå, og hva jeg kan bygge for deg.',
+  sHello: 'Hei, jeg er Brenda Armstrong.',
+  sHeroA: 'Jeg bygger med KI.',
+  sHeroB: 'Og jeg gjør KI bedre.',
+  sHeroSub: 'Jeg lager ekte produkter med KI, og jeg trener og evaluerer KI-modeller som ekspertskribent, evaluator, vibe-koder og arbeidsflyttrener. I bunnen: digitale prosjekter og netthandel siden 2002 og en fullstack PERN-verktøykasse. Ansett meg til KI-stillinger, oppdrag og produktutvikling.',
   sReadStory: 'Les historien min',
+  proof1: 'KI-bygde produkter i drift du kan prøve i dag',
+  proof2: 'KI-trening: evaluering, rubrikker, ekspertskriving, vibe-koding, arbeidsflyter',
+  proof3: 'Ekspertise innen programvare, netthandel, markedsføring og webanalyse',
+  proof4: 'Kanadisk, fjernarbeid, engelsk og norsk',
   ch: 'Kapittel',
   c1Kicker: 'Der det startet · 2002 til 2019',
   c1Title: 'Leder av digitale prosjekter siden 2002.',
@@ -198,7 +206,7 @@ const no: Dict = {
   menu: 'Meny',
   langLabel: 'Språk',
 
-  status: 'Kanadisk · Jobber på fjernarbeid · Åpen for faste stillinger og frilansprosjekter',
+  status: 'Kanadisk · Fjernarbeid · Tilgjengelig for KI-stillinger og oppdrag',
   h1a: 'Fullstack-utvikler.',
   h1b: 'Fullstack-markedsfører.',
   heroSub:

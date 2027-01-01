@@ -307,6 +307,13 @@ export const work: Work[] = [
 
 export const services: { title: Bi; body: Bi }[] = [
   {
+    title: ['AI training & evaluation', 'KI-trening og evaluering'],
+    body: [
+      'Expert evaluation against rubrics, rubric and gold-answer writing, prompt writing, vibe-coding tasks and recorded business workflows for AI teams, in software, eCommerce, web design, analytics and digital recruitment.',
+      'Ekspertevaluering mot rubrikker, skriving av rubrikker og fasitsvar, promptskriving, vibe-koding og innspilte arbeidsflyter for KI-team, innen programvare, netthandel, webdesign, analyse og digital rekruttering.',
+    ],
+  },
+  {
     title: ['Web apps & MVPs', 'Nettapper og MVP-er'],
     body: [
       'From idea to a launched, working product, with a front end, database and deployment you can grow on.',
